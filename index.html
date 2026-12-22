@@ -61,6 +61,7 @@ nav.drawer .close-row{display:flex;justify-content:flex-end}
   <div class="panel">
     <div class="close-row"><button class="icon" id="closeDrawer" aria-label="Đóng menu">✕</button></div>
     <a href="#home" data-nav>🏠 Trang chủ</a>
+    <a href="#phan-xa" data-nav>⚡ Luyện phản xạ</a>
     <a href="#de-thi" data-nav>📝 Đề thi thực tế 2026-2027</a>
     <a href="#on-thi" data-nav>🎯 Ôn thi</a>
     <a href="#thi-thu" data-nav>⏱️ Thi thử tính giờ</a>
@@ -127,6 +128,10 @@ button.btn.ghost{background:transparent;color:var(--primary);border:1px solid va
 .tipbox b{color:var(--accent)}
 details.dethi{border:1px solid var(--line);border-radius:12px;padding:.2rem .8rem;margin-bottom:.7rem}
 details.dethi>summary{cursor:pointer;font-weight:700;padding:.6rem 0;color:var(--primary)}
+.pxopt{display:block;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;margin:.45rem 0;cursor:pointer}
+.pxopt:disabled{cursor:default;opacity:.65}
+.pxopt.ok{border:2px solid var(--good);opacity:1}
+.pxopt.no{border:2px solid var(--bad);opacity:1}
 .phan{margin:.9rem 0 .4rem;color:var(--primary)}
 .tn{border-bottom:1px dashed var(--line);padding:.55rem 0}
 .tn .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.35rem .8rem;margin:.4rem 0}
@@ -165,6 +170,14 @@ table.data th{background:var(--chip)}
       </div>
     </div>
 
+    <div class="card" style="display:flex;align-items:center;gap:.8rem">
+      <div style="font-size:1.6rem">⚡</div>
+      <div style="flex:1">
+        <div style="font-weight:700">Luyện phản xạ</div>
+        <div style="font-size:.85rem;color:var(--muted)">Đọc đề, chọn ngay bước đầu tiên. Mỗi lượt 10 câu, câu sai sẽ gặp lại</div>
+      </div>
+      <a href="#phan-xa" aria-label="Luyện phản xạ" style="color:var(--primary);font-size:1.3rem;text-decoration:none">›</a>
+    </div>
     <div class="card" style="display:flex;align-items:center;gap:.8rem">
       <div style="font-size:1.6rem">📝</div>
       <div style="flex:1">
@@ -689,6 +702,67 @@ table.data th{background:var(--chip)}
 
       <div class="sectitle"><span class="dot"></span>Tự kiểm tra nhanh <span class="score-pill" id="score-de-thi">0/0</span></div>
       <div id="practice-de-thi"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-phan-xa">
+    <div class="topbar-chapter"><a href="#home">← Trang chủ</a></div>
+    <div class="card">
+      <h2>Luyện phản xạ: đọc đề là biết bắt đầu từ đâu</h2>
+      <p>Bí khi làm toán thường không phải vì thiếu công thức, mà vì không biết <b>dòng đầu tiên</b> viết gì. Mục này chỉ luyện đúng việc đó. Mỗi câu em chọn bước đầu tiên, chưa cần giải ra đáp số.</p>
+
+      <div id="px-start">
+        <div class="tipbox" id="px-stat"></div>
+        <p>Mỗi lượt 10 câu. Câu nào sai sẽ quay lại ngay trong lượt và được ưu tiên ở lượt sau.</p>
+        <div class="linkrow">
+          <button class="btn" data-px="hk1">Học kỳ 1</button>
+          <button class="btn ghost" data-px="hk2">Học kỳ 2</button>
+          <button class="btn ghost" data-px="all">Tất cả</button>
+        </div>
+      </div>
+      <div id="px-run" hidden>
+        <div class="exambar"><span id="px-pos"></span><button class="btn ghost" id="px-quit">Dừng</button></div>
+        <div id="px-card"></div>
+      </div>
+      <div id="px-end" hidden></div>
+
+      <div class="sectitle"><span class="dot"></span>4 câu tự hỏi trước khi đặt bút</div>
+      <div class="example">
+        <div class="step-row"><div class="n">1</div><div><b>Đề cho gì?</b> Gạch chân số liệu và đơn vị<span class="why">Để ý chữ dễ lẫn: đường kính hay bán kính, phần vượt hay tổng số, cm hay m</span></div></div>
+        <div class="step-row"><div class="n">2</div><div><b>Đề hỏi gì?</b> Khoanh lại<span class="why">Tính độ dài, diện tích, chứng minh hay tìm giá trị nhỏ nhất thì cách làm khác hẳn nhau</span></div></div>
+        <div class="step-row"><div class="n">3</div><div><b>Có dấu hiệu nào quen?</b><span class="why">Tra bảng phản xạ bên dưới. Làm nhiều thì không cần tra nữa</span></div></div>
+        <div class="step-row"><div class="n">4</div><div><b>Dòng đầu tiên là gì?</b> Viết ra luôn<span class="why">Viết được dòng đầu thì dòng sau dễ hơn nhiều</span></div></div>
+      </div>
+
+      <div class="sectitle"><span class="dot"></span>Xem thử cách nghĩ với một câu đề thật</div>
+      <div class="example">
+        <div class="q">TP.HCM, câu 4b: Khu vườn hình chữ nhật rộng $x$ mét, dài hơn rộng 5 mét. Bốn góc có bồn hoa hình quạt 90°, bán kính $\dfrac x3$ mét. Phần còn lại lát gạch. Tính diện tích lát gạch, biết bán kính bồn hoa bằng $\dfrac15$ chiều dài khu vườn.</div>
+        <div class="step-row"><div class="n">1</div><div><b>Đề cho:</b> rộng $x$, dài $x+5$, bán kính $\dfrac x3$, và bán kính bằng $\dfrac15$ chiều dài<span class="why">Viết mọi thứ theo $x$. Đề dài nhưng thật ra chỉ có một ẩn</span></div></div>
+        <div class="step-row"><div class="n">2</div><div><b>Đề hỏi:</b> phần lát gạch = khu vườn trừ bốn bồn hoa<span class="why">Hỏi "phần còn lại" thì nghĩ ngay đến phép trừ</span></div></div>
+        <div class="step-row"><div class="n">3</div><div><b>Dấu hiệu quen:</b> bốn góc 90° cùng bán kính ghép thành một hình tròn<span class="why">Nhờ vậy khỏi tính từng quạt</span></div></div>
+        <div class="step-row"><div class="n">4</div><div><b>Dòng đầu tiên:</b> $\dfrac x3=\dfrac15(x+5)$<span class="why">Vẫn chưa biết $x$ nên phải tìm $x$ trước. Câu "biết rằng..." chính là phương trình</span></div></div>
+        <div class="step-row"><div class="n">✓</div><div>$x=7{,}5$. Diện tích: $7{,}5\cdot12{,}5-\pi\cdot2{,}5^2\approx74{,}1$ (m²)<span class="why">Có dòng đầu đúng thì phần còn lại chỉ là tính toán</span></div></div>
+      </div>
+
+      <div class="sectitle"><span class="dot"></span>Bảng phản xạ</div>
+      <p class="note-de">Che cột giữa lại, tự nói ra rồi mới xem.</p>
+      <details class="dethi"><summary>Căn thức</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>$\sqrt{(\ldots)^2}$</td><td>Giá trị tuyệt đối, rồi xét dấu bên trong</td><td>Quên đổi dấu khi bên trong âm</td></tr><tr><td>Nhiều căn số cộng trừ</td><td>Đưa về cùng một căn</td><td>Cộng các số dưới căn với nhau</td></tr><tr><td>$x-1,\ x-4$ đứng cạnh $\sqrt x$</td><td>$(\sqrt x-1)(\sqrt x+1)$, $(\sqrt x-2)(\sqrt x+2)$</td><td>Quên đối chiếu điều kiện</td></tr><tr><td>"Tìm điều kiện"</td><td>Dưới căn $\ge0$, mẫu $\ne0$</td><td>Bỏ sót một trong hai</td></tr></table></div></details>
+      <details class="dethi"><summary>Phương trình, bất phương trình</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>Tích bằng 0</td><td>Từng thừa số bằng 0</td><td>Nhân bung ra</td></tr><tr><td>Cụm chứa ẩn lặp lại</td><td>Đặt nhân tử chung</td><td>Chia hai vế cho cụm đó, mất nghiệm</td></tr><tr><td>Ẩn ở mẫu</td><td>Dòng đầu là điều kiện</td><td>Không loại nghiệm</td></tr><tr><td>"Tối đa", "ít nhất", "không quá"</td><td>Lập bất phương trình</td><td>Làm tròn sai chiều</td></tr><tr><td>Phương trình bậc hai</td><td>Nhẩm $a+b+c$, rồi mới đến $\Delta$</td><td>Quên đổi dấu $b$</td></tr></table></div></details>
+      <details class="dethi"><summary>Bài toán bằng lời</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>Hai đại lượng chưa biết</td><td>Hai ẩn, hai phương trình</td><td>Thiếu đơn vị, điều kiện</td></tr><tr><td>"Dự định" và "thực tế"</td><td>Mỗi tình huống một phương trình</td><td>Lẫn số liệu hai tình huống</td></tr><tr><td>Tăng, giảm phần trăm</td><td>Tăng 10%: $\times1{,}1$. Giảm 30%: $\times0{,}7$</td><td>Lẫn phần vượt với tổng</td></tr><tr><td>"Nhỏ nhất", "lớn nhất"</td><td>Đưa về một ẩn, rồi Cô-si hoặc bình phương</td><td>Không chỉ ra dấu bằng</td></tr></table></div></details>
+      <details class="dethi"><summary>Tam giác vuông, đo đạc</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>Bóng nắng, góc nâng</td><td>Vẽ tam giác vuông, dùng tan</td><td>Quên cộng chiều cao mắt người đo</td></tr><tr><td>Dây, thang, đường bay</td><td>Đó là cạnh huyền, dùng sin hoặc cos</td><td>Nhân nhầm khi phải chia</td></tr><tr><td>Góc lẻ, cấm máy tính</td><td>Tìm cặp góc có tổng 90°</td><td>Đổi nhầm sin với tan</td></tr></table></div></details>
+      <details class="dethi"><summary>Đường tròn</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>Tiếp tuyến</td><td>Nối tâm với tiếp điểm, có góc vuông</td><td>Quên nêu tiếp điểm thuộc đường tròn</td></tr><tr><td>Hai tiếp tuyến cắt nhau</td><td>Hai đoạn bằng nhau, đường nối tâm là trung trực</td><td>Dùng mà không nêu lý do</td></tr><tr><td>Đường kính</td><td>Góc vuông tại điểm trên đường tròn</td><td>Đặt góc vuông sai đỉnh</td></tr><tr><td>Nhiều điểm cùng thuộc đường tròn</td><td>Tìm góc vuông chung cạnh huyền, hoặc tổng hai góc đối 180°</td><td>Chọn hai góc không đối nhau</td></tr><tr><td>Chứng minh $a\cdot b=c\cdot d$</td><td>Đổi ra tỉ số, tìm tam giác đồng dạng</td><td>Viết sai thứ tự đỉnh</td></tr><tr><td>Cung, quạt, vành khuyên</td><td>Tìm bán kính trước; hỏi viền hay hỏi phủ kín?</td><td>Lấy đường kính làm bán kính</td></tr></table></div></details>
+      <details class="dethi"><summary>Hình khối, thống kê, xác suất</summary><div class="tablewrap"><table class="data"><tr><th>Đề có</th><th>Nghĩ ngay đến</th><th>Coi chừng</th></tr><tr><td>Diện tích xung quanh hình nón</td><td>Tìm đường sinh bằng Pythagore</td><td>Dùng chiều cao thay đường sinh</td></tr><tr><td>Thả vật, đổ nước, đúc lại</td><td>Thể tích không đổi</td><td>Khác đơn vị</td></tr><tr><td>Tần số tương đối</td><td>Chia cho tổng số</td><td>Không kiểm tra tổng 100%</td></tr><tr><td>Hai xúc xắc, hai đồng xu</td><td>Nhân số khả năng</td><td>Đếm thiếu thứ tự</td></tr><tr><td>"Ít nhất một"</td><td>1 trừ "không có cái nào"</td><td>Cộng xác suất lại</td></tr></table></div></details>
+
+      <div class="sectitle"><span class="dot"></span>Gặp bài lạ hoàn toàn thì làm gì?</div>
+      <ul class="errs">
+        <li><b>Vẽ hình hoặc lập bảng.</b> Nhiều bài thực tế vẽ ra là thấy tam giác vuông hoặc hình tròn quen thuộc.</li>
+        <li><b>Viết ra mọi điều suy được ngay</b> từ đề, dù chưa biết để làm gì.</li>
+        <li><b>Đi ngược từ câu hỏi:</b> muốn có điều này thì cần biết gì trước?</li>
+        <li><b>Dùng kết quả câu trước.</b> Câu a thường là chìa khóa cho câu b, kể cả khi em chưa chứng minh được câu a.</li>
+        <li><b>Thử số nhỏ</b> để hiểu bài, rồi mới giải tổng quát.</li>
+        <li><b>Quá 5 phút chưa có hướng</b> thì làm câu khác, quay lại sau.</li>
+      </ul>
+      <p><a class="btnlink" href="#de-thi">Áp dụng vào đề thi thật</a></p>
     </div>
   </section>
 
@@ -2443,8 +2517,119 @@ document.querySelectorAll('[data-exam]').forEach(b=>b.addEventListener('click',(
 $id('exam-submit').addEventListener('click',submitExam);
 $id('exam-new').addEventListener('click',()=>{if(exam)clearInterval(exam.timer);exam=null;$id('exam-run').hidden=true;$id('exam-start').hidden=false;renderExamHistory();});
 
+// ---------- luyện phản xạ: o[0] luôn là đáp án đúng, khi hiện mới trộn; id không được đổi vì tiến độ lưu theo id ----------
+const PHANXA=[
+  {"id": "can-tri-tuyet-doi", "ch": "ds-1", "src": "TP.HCM, câu 1", "q": "Trong bài rút gọn có $\\sqrt{\\left(1-\\sqrt2\\right)^2}$. Viết ngay thành gì?", "o": ["$\\sqrt2-1$", "$1-\\sqrt2$", "$1+\\sqrt2$", "$3$"], "sign": "Căn của một bình phương thì ra giá trị tuyệt đối, rồi hỏi: bên trong âm hay dương?", "sol": "$\\left|1-\\sqrt2\\right|=\\sqrt2-1$ vì $1&lt;\\sqrt2$. Kết quả của căn không bao giờ âm, mà $1-\\sqrt2$ là số âm nên chắc chắn sai."},
+  {"id": "can-dong-dang", "ch": "ds-1", "src": "Đà Nẵng, câu 2a", "q": "Rút gọn $\\sqrt{18}-2\\sqrt{72}+\\sqrt{50}$.", "o": ["Tách mỗi căn thành (số) × $\\sqrt2$", "Gộp lại: $\\sqrt{18-2\\cdot72+50}$", "Bấm máy từng căn rồi cộng số thập phân", "Nhân với biểu thức liên hợp"], "sign": "Nhiều căn số cộng trừ: tìm thừa số chính phương để đưa về cùng một căn.", "sol": "$3\\sqrt2-12\\sqrt2+5\\sqrt2=-4\\sqrt2$."},
+  {"id": "can-quy-dong", "ch": "ds-1", "src": "Quảng Ninh, câu 3b", "q": "Rút gọn $\\left(\\dfrac1{\\sqrt x-2}+\\dfrac1{\\sqrt x+2}\\right):\\dfrac{\\sqrt x}{\\sqrt x-2}$.", "o": ["Quy đồng trong ngoặc với mẫu $(\\sqrt x-2)(\\sqrt x+2)$", "Bình phương cả biểu thức cho mất căn", "Cộng thẳng: $\\dfrac{1+1}{(\\sqrt x-2)+(\\sqrt x+2)}$", "Thay một giá trị của $x$ vào rồi tính"], "sign": "Hai mẫu $\\sqrt x-2$ và $\\sqrt x+2$ là một cặp liên hợp, tích của chúng là $x-4$.", "sol": "Ngoặc bằng $\\dfrac{2\\sqrt x}{(\\sqrt x-2)(\\sqrt x+2)}$, nhân nghịch đảo được $\\dfrac2{\\sqrt x+2}$."},
+  {"id": "can-dieu-kien", "ch": "ds-1", "src": "Hà Tĩnh, câu 6", "q": "Tìm điều kiện xác định của $\\sqrt{x-4}$.", "o": ["$x-4\\ge0$", "$x-4>0$", "$x-4\\ne0$", "$x\\ge0$"], "sign": "Thấy căn bậc hai: biểu thức dưới căn không âm. Thấy mẫu: mẫu khác 0.", "sol": "$x\\ge4$. Khi $x=4$ thì $\\sqrt0=0$ vẫn có nghĩa nên lấy cả dấu bằng."},
+  {"id": "can-phan-tich-mau", "ch": "ds-1", "src": "Quảng Nam, bài 1c", "q": "Rút gọn $\\dfrac{x+3}{x-1}+\\dfrac2{\\sqrt x+1}$. Nhìn hai mẫu, em nghĩ đến gì?", "o": ["$x-1=(\\sqrt x-1)(\\sqrt x+1)$ là mẫu chung", "Mẫu chung là $(x-1)+(\\sqrt x+1)$", "Cộng tử với tử: $\\dfrac{x+5}{x-1}$", "Bỏ hai mẫu đi rồi cộng hai tử"], "sign": "Thấy $x-1$, $x-4$, $x-9$ cạnh $\\sqrt x$: nghĩ ngay $a^2-b^2=(a-b)(a+b)$.", "sol": "$\\dfrac{x+3+2(\\sqrt x-1)}{x-1}=\\dfrac{(\\sqrt x+1)^2}{(\\sqrt x-1)(\\sqrt x+1)}=\\dfrac{\\sqrt x+1}{\\sqrt x-1}$."},
+  {"id": "can-tim-an-trong-can", "ch": "ds-1", "src": "Phú Thọ, phần III câu 1", "q": "Vật rơi từ độ cao $h$ chạm đất sau $t=\\sqrt{\\dfrac h{4{,}9}}$ giây. Thả từ sân thượng mất 3 giây, từ cửa sổ mất 2 giây. Sân thượng cao hơn cửa sổ bao nhiêu mét?", "o": ["Bình phương để có $h=4{,}9t^2$, tính riêng từng độ cao", "Lấy $3-2=1$ giây rồi thay $t=1$", "Thay $h=3$ và $h=2$ vào công thức", "Lấy $4{,}9\\cdot3-4{,}9\\cdot2$"], "sign": "Ẩn cần tìm nằm trong căn: bình phương hai vế để đưa nó ra.", "sol": "$4{,}9\\cdot9-4{,}9\\cdot4=44{,}1-19{,}6=24{,}5$ m. Thời gian trừ được nhưng độ cao không tỉ lệ với thời gian."},
+  {"id": "co-si", "ch": "ds-1", "src": "", "q": "Với $x>0$, tìm giá trị nhỏ nhất của $x+\\dfrac4x$.", "o": ["Dùng Cô-si vì tích $x\\cdot\\dfrac4x=4$ không đổi", "Tổng hai số dương luôn lớn hơn 0 nên nhỏ nhất là 0", "Cho $x$ càng nhỏ thì tổng càng nhỏ", "Thay $x=1$ rồi kết luận"], "sign": "Tổng của hai số dương mà tích không đổi: Cô-si.", "sol": "$x+\\dfrac4x\\ge2\\sqrt4=4$. Dấu bằng khi $x=\\dfrac4x$, tức $x=2$. Luôn phải chỉ ra dấu bằng."},
+  {"id": "toi-uu-mot-an", "ch": "ds-1", "src": "Hà Tĩnh, câu 21a", "q": "Hầm hình hộp chữ nhật thể tích 27 m³, chiều sâu bằng chiều rộng $x$, chiều dài $y$. Tìm kích thước để tốn ít nguyên liệu nhất.", "o": ["Từ $x^2y=27$ rút $y=\\dfrac{27}{x^2}$, viết diện tích theo $x$", "Tìm $x,y$ để thể tích lớn nhất", "Chọn thử vài cặp số rồi lấy cặp nhỏ nhất", "Tính chu vi đáy rồi cho bằng 27"], "sign": "Bài \"nhỏ nhất, lớn nhất\" có hai ẩn: dùng dữ kiện cố định để chỉ còn một ẩn.", "sol": "$S=2x^2+\\dfrac{108}x\\ge54$, dấu bằng khi $x=3,\\ y=3$."},
+  {"id": "pt-tich", "ch": "ds-5", "src": "TP.HCM, câu 2a", "q": "Giải $(2x-3)(x+4)=0$.", "o": ["$2x-3=0$ hoặc $x+4=0$", "Nhân bung ra rồi chuyển vế", "$2x-3=x+4$", "Chia hai vế cho $x+4$"], "sign": "Tích bằng 0: tách ngay thành từng thừa số bằng 0.", "sol": "$x=\\dfrac32$ hoặc $x=-4$. Nhân bung ra vẫn làm được nhưng thành phương trình bậc hai, khó hơn."},
+  {"id": "pt-nhan-tu-chung", "ch": "ds-5", "src": "Đà Nẵng, câu 1a", "q": "Giải $x(2x-1)+3(2x-1)=0$.", "o": ["Đặt nhân tử chung: $(2x-1)(x+3)=0$", "Chia hai vế cho $2x-1$", "$x=0$ hoặc $2x-1=0$", "$x+3=2x-1$"], "sign": "Một cụm lặp lại ở mọi số hạng: đặt nó làm nhân tử chung.", "sol": "$x=\\dfrac12$ hoặc $x=-3$. Nếu chia cho $2x-1$ thì mất nghiệm $x=\\dfrac12$."},
+  {"id": "pt-an-o-mau", "ch": "ds-5", "src": "Quảng Nam, bài 2b", "q": "Giải $\\dfrac2{x+1}+\\dfrac1{x-2}=\\dfrac3{(x+1)(x-2)}$.", "o": ["Viết điều kiện $x\\ne-1,\\ x\\ne2$", "Cộng hai phân số thành $\\dfrac3{(x+1)+(x-2)}$", "Cho các tử bằng nhau: $2+1=3$ nên luôn đúng", "Thay $x=2$ vào để thử"], "sign": "Có ẩn ở mẫu: điều kiện phải là dòng đầu tiên.", "sol": "Khử mẫu được $2(x-2)+(x+1)=3 \\Rightarrow x=2$, bị loại. Phương trình <b>vô nghiệm</b>. Quên điều kiện là sai cả câu."},
+  {"id": "pt-khong-chia-an", "ch": "ds-5", "src": "Hà Nội, bài I.3", "q": "Giải $\\dfrac{2(x-2)}{x-1}=\\dfrac{x-2}{x+2}$ (với $x>0,\\ x\\ne1$).", "o": ["Chuyển vế rồi đặt $x-2$ làm nhân tử chung", "Chia hai vế cho $x-2$ rồi giải tiếp", "Cho hai mẫu bằng nhau", "Kết luận vô nghiệm vì hai mẫu khác nhau"], "sign": "Hai vế có cùng một cụm chứa ẩn: không chia, vì cụm đó có thể bằng 0.", "sol": "$(x-2)\\left(\\dfrac2{x-1}-\\dfrac1{x+2}\\right)=0 \\Rightarrow x=2$ hoặc $x=-5$ (loại). Đáp số $x=2$, đúng nghiệm mà bạn nào chia sẽ làm mất."},
+  {"id": "bpt-doi-chieu", "ch": "ds-5", "src": "Quảng Ninh, câu 1b", "q": "Đang có $-2x\\ge-5$. Dòng tiếp theo là gì?", "o": ["$x\\le\\dfrac52$", "$x\\ge\\dfrac52$", "$x\\le-\\dfrac52$", "$x\\ge-\\dfrac52$"], "sign": "Nhân hoặc chia bất phương trình với số âm: đổi chiều.", "sol": "Thử nhanh: $x=0$ thì $0\\ge-5$ đúng, nên $x=0$ phải nằm trong tập nghiệm. Chỉ $x\\le\\dfrac52$ mới khớp với cách chia đúng."},
+  {"id": "bpt-toi-da", "ch": "ds-5", "src": "Quảng Ninh, câu 2b", "q": "Taxi tính 29 nghìn đồng cho 2 km đầu, 13 nghìn đồng cho mỗi km tiếp theo. Có 200 nghìn đồng thì đi tối đa bao nhiêu km? Gọi $x$ là số km ($x>2$).", "o": ["$29+13(x-2)\\le200$", "$29+13x\\le200$", "$29\\cdot2+13(x-2)\\le200$", "$29+13(x-2)\\ge200$"], "sign": "\"Tối đa\", \"không quá\": lập bất phương trình với dấu $\\le$. Có \"2 km đầu\": phần sau chỉ tính $x-2$.", "sol": "$13x\\le197 \\Rightarrow x\\le15{,}15$. Đi tối đa 15 km."},
+  {"id": "bpt-khong-thap-hon", "ch": "ds-5", "src": "Đà Nẵng, câu 3b", "q": "Hồ có 5000 m³ nước, mỗi lần tưới dùng 320 m³. Lượng nước trong hồ không được thấp hơn 840 m³. Gọi $x$ là số lần tưới.", "o": ["$5000-320x\\ge840$", "$5000-320x\\le840$", "$320x\\ge840$", "$5000-320x>840$"], "sign": "Dịch lời: \"không thấp hơn\", \"ít nhất\" là $\\ge$; \"không quá\", \"nhiều nhất\" là $\\le$.", "sol": "$320x\\le4160 \\Rightarrow x\\le13$. Nhiều nhất 13 lần, còn đúng 840 m³ vẫn được phép."},
+  {"id": "he-chia-nhom", "ch": "ds-3", "src": "TP.HCM, câu 5", "q": "Lớp 9A chia đều thành các nhóm 6 học sinh. Do vắng 2 học sinh nên chia lại mỗi nhóm 5 học sinh, số nhóm tăng thêm 1. Gọi $x$ là số học sinh, $y$ là số nhóm dự định.", "o": ["$x=6y$ và $x-2=5(y+1)$", "$x=6y$ và $x-2=5(y-1)$", "$x=6y$ và $x+2=5(y+1)$", "$x=6y$ và $x=5(y+1)$"], "sign": "Có \"dự định\" và \"thực tế\": mỗi tình huống viết một phương trình.", "sol": "$6y-2=5y+5 \\Rightarrow y=7,\\ x=42$."},
+  {"id": "he-vuot-muc", "ch": "ds-3", "src": "Hà Nội, bài II.2", "q": "Hai tổ theo kế hoạch làm 200 sản phẩm. Tổ 1 vượt mức 10%, tổ 2 vượt mức 15% nên cả hai tổ vượt 24 sản phẩm. Phương trình thứ hai là gì?", "o": ["$0{,}1x+0{,}15y=24$", "$1{,}1x+1{,}15y=24$", "$10x+15y=24$", "$0{,}1x+0{,}15y=224$"], "sign": "Bài phần trăm: xem đề cho <b>phần vượt</b> hay <b>tổng đã làm</b>.", "sol": "Cho phần vượt thì dùng $0{,}1$ và $0{,}15$. Cho tổng 224 thì mới dùng $1{,}1$ và $1{,}15$. Đáp số $x=120,\\ y=80$."},
+  {"id": "he-giam-gia", "ch": "ds-3", "src": "Đà Nẵng, câu 3a", "q": "Máy giặt giá $x$, ti vi giá $y$ (triệu đồng), tổng 28. Máy giặt giảm 30%, ti vi giảm 20%, chỉ phải trả 20,6. Phương trình thứ hai là gì?", "o": ["$0{,}7x+0{,}8y=20{,}6$", "$0{,}3x+0{,}2y=20{,}6$", "$1{,}3x+1{,}2y=20{,}6$", "$0{,}7x+0{,}8y=28$"], "sign": "Giảm 30% thì còn phải trả 70%.", "sol": "Thế $y=28-x$: $22{,}4-0{,}1x=20{,}6 \\Rightarrow x=18,\\ y=10$."},
+  {"id": "he-the", "ch": "ds-3", "src": "Đà Nẵng, câu 1c", "q": "Giải hệ $\\begin{cases}x-3y=2\\\\2x+y=11\\end{cases}$.", "o": ["Rút $x=3y+2$ rồi thế xuống phương trình dưới", "Rút $x=2-3y$ rồi thế xuống phương trình dưới", "Cộng luôn hai phương trình là mất $y$", "Cho $x=0$ rồi tìm $y$"], "sign": "Có ẩn hệ số 1: rút ẩn đó rồi thế.", "sol": "$2(3y+2)+y=11 \\Rightarrow 7y=7 \\Rightarrow y=1,\\ x=5$. Cộng thẳng thì còn $-2y$, chưa khử được."},
+  {"id": "he-hoa-hoc", "ch": "ds-3", "src": "Quảng Ninh, câu 2a", "q": "Tìm $x,y$ để cân bằng $x\\,\\mathrm{H_2O_2}\\rightarrow2\\,\\mathrm{H_2O}+y\\,\\mathrm{O_2}$.", "o": ["Đếm nguyên tử H và O ở hai vế, mỗi nguyên tố một phương trình", "Cho tổng các hệ số hai vế bằng nhau: $x=2+y$", "Cho $x=y$", "Chỉ cần đếm nguyên tử H là đủ"], "sign": "Bài khoa học lạ: tìm đại lượng <b>không đổi</b> để viết phương trình.", "sol": "H: $2x=4$. O: $2x=2+2y$. Được $x=2,\\ y=1$."},
+  {"id": "ham-di-qua", "ch": "ds-2", "src": "", "q": "Đường thẳng $y=ax+b$ đi qua điểm $M(1;3)$. Viết ngay điều gì?", "o": ["$3=a\\cdot1+b$", "$1=a\\cdot3+b$", "$a=1,\\ b=3$", "$a+3=b$"], "sign": "\"Đi qua điểm\": thay toạ độ điểm vào phương trình, số trước là $x$, số sau là $y$.", "sol": "Được $a+b=3$. Có thêm một điều kiện nữa là tìm được $a$ và $b$."},
+  {"id": "ham-song-song", "ch": "ds-2", "src": "", "q": "Đường thẳng $y=ax+b$ song song với $y=2x+1$. Viết ngay điều gì?", "o": ["$a=2$ và $b\\ne1$", "$a=2$ và $b=1$", "$a\\ne2$", "$a\\cdot2=-1$"], "sign": "Song song: cùng hệ số góc nhưng khác tung độ gốc.", "sol": "Nếu $b=1$ thì hai đường trùng nhau. $a\\cdot2=-1$ là điều kiện vuông góc."},
+  {"id": "bac-hai-nham", "ch": "ds-4", "src": "", "q": "Cách nhanh nhất để giải $3x^2-5x+2=0$?", "o": ["Thấy $3-5+2=0$ nên $x=1$ và $x=\\dfrac23$", "Thấy $3-(-5)+2=0$ nên $x=-1$", "Chuyển 2 sang phải rồi lấy căn hai vế", "Chia hai vế cho $x$"], "sign": "Gặp phương trình bậc hai: cộng nhẩm $a+b+c$ trước khi tính $\\Delta$.", "sol": "$a+b+c=0$ thì $x_1=1,\\ x_2=\\dfrac ca$. Không nhẩm được thì tính $\\Delta=25-24=1$, ra cùng kết quả."},
+  {"id": "viet", "ch": "ds-4", "src": "", "q": "Phương trình $x^2-4x+1=0$ có hai nghiệm $x_1,x_2$. Tính $x_1^2+x_2^2$ mà không giải phương trình.", "o": ["$(x_1+x_2)^2-2x_1x_2$", "$(x_1+x_2)^2$", "$(x_1+x_2)^2+2x_1x_2$", "$(x_1x_2)^2$"], "sign": "Biểu thức đối xứng của hai nghiệm: đưa về tổng và tích rồi dùng Vi-ét.", "sol": "Tổng 4, tích 1: $4^2-2\\cdot1=14$."},
+  {"id": "giao-diem", "ch": "ds-4", "src": "", "q": "Tìm giao điểm của parabol $y=x^2$ và đường thẳng $y=2x+3$.", "o": ["Giải $x^2=2x+3$", "Cho $x=0$ ở cả hai", "Cho $y=0$ ở cả hai", "Cộng hai phương trình lại"], "sign": "\"Giao điểm\": cho hai vế phải bằng nhau (phương trình hoành độ giao điểm).", "sol": "$x^2-2x-3=0 \\Rightarrow x=-1$ hoặc $x=3$. Giao điểm $(-1;1)$ và $(3;9)$."},
+  {"id": "hai-nghiem-phan-biet", "ch": "ds-4", "src": "", "q": "Tìm $m$ để $x^2-2x+m=0$ có hai nghiệm phân biệt.", "o": ["$\\Delta>0$", "$\\Delta\\ge0$", "$\\Delta&lt;0$", "$m>0$"], "sign": "Hỏi số nghiệm của phương trình bậc hai: xét dấu $\\Delta$. \"Phân biệt\" là không lấy dấu bằng.", "sol": "$\\Delta=4-4m>0 \\Rightarrow m&lt;1$."},
+  {"id": "bong-nang", "ch": "hh-1", "src": "TP.HCM, câu 3", "q": "Cột đèn có bóng dài 4,5 m, tia nắng tạo với mặt đất góc 55°. Tính chiều cao cột đèn.", "o": ["$4{,}5\\cdot\\tan55°$", "$4{,}5\\cdot\\sin55°$", "$4{,}5\\cdot\\cos55°$", "$4{,}5:\\tan55°$"], "sign": "Đánh dấu cạnh đã biết và cạnh cần tìm so với góc: đối, kề hay huyền. Ở đây là kề và đối nên dùng tan.", "sol": "$h\\approx6{,}4$ m. Góc lớn hơn 45° thì cột cao hơn bóng, kết quả hợp lý."},
+  {"id": "duong-bay", "ch": "hh-1", "src": "Đà Nẵng, câu 4", "q": "Máy bay cất cánh theo đường tạo với mặt đất góc 40°, bay được 7,5 km. Tính độ cao theo mét.", "o": ["$7500\\cdot\\sin40°$", "$7500\\cdot\\tan40°$", "$7500\\cdot\\cos40°$", "$7500:\\sin40°$"], "sign": "Quãng đường bay nghiêng, dây kéo, thang dựa tường là <b>cạnh huyền</b>. Huyền và đối nên dùng sin.", "sol": "$\\approx4820{,}9$ m. Cạnh góc vuông phải ngắn hơn cạnh huyền 7500 m."},
+  {"id": "day-cap", "ch": "hh-1", "src": "Phú Thọ, phần II câu 2", "q": "Dây cáp MN giữ cột, N cách chân cột 9 m, dây tạo với mặt đất góc 50°. Tính độ dài dây.", "o": ["$9:\\cos50°$", "$9\\cdot\\cos50°$", "$9\\cdot\\sin50°$", "$9\\cdot\\tan50°$"], "sign": "Biết kề, tìm huyền: chia cho cos.", "sol": "$\\approx14{,}0$ m. Tự kiểm tra: cạnh huyền phải dài hơn 9 m, nên $9\\cdot\\cos50°\\approx5{,}8$ chắc chắn sai."},
+  {"id": "goc-phu", "ch": "hh-1", "src": "Quảng Nam, bài 4a", "q": "Không dùng máy tính, tính $\\sin61°-\\cot62°+\\tan28°-\\cos29°$.", "o": ["Ghép các góc có tổng 90°: 61° với 29°, 62° với 28°", "$\\sin61°-\\cos29°=\\sin32°$", "$\\cot62°=\\tan62°$ rồi trừ", "Cộng tất cả các góc lại"], "sign": "Các góc lẻ mà cấm máy tính: tìm cặp có tổng 90°.", "sol": "$\\sin61°=\\cos29°$, $\\cot62°=\\tan28°$ nên kết quả bằng 0."},
+  {"id": "hai-tam-giac", "ch": "hh-1", "src": "Quảng Ninh, câu 4", "q": "Tam giác ABC vuông tại A, đường cao AH, $AB=6$, $BC=10$, đã có $\\cos B=0{,}6$. Tính BH.", "o": ["$BH=AB\\cdot\\cos B$", "$BH=BC\\cdot\\cos B$", "$BH=AB\\cdot\\sin B$", "$BH=AB:\\cos B$"], "sign": "Một góc nằm trong hai tam giác vuông: tính tỉ số ở tam giác này, dùng cho tam giác kia.", "sol": "Trong tam giác ABH, cạnh huyền là AB: $BH=6\\cdot0{,}6=3{,}6$."},
+  {"id": "hai-tiep-tuyen", "ch": "hh-2", "src": "Hà Nội, bài IV", "q": "Từ M ngoài (O) kẻ hai tiếp tuyến MA, MB. Trước khi đọc câu hỏi, viết ngay được gì?", "o": ["$MA=MB$; $MA\\perp OA$; $MB\\perp OB$; $MO$ là trung trực của $AB$", "$MA=OA$ và $MA\\parallel OB$", "Tam giác MAB vuông tại M", "MAOB là hình thoi"], "sign": "\"Hai tiếp tuyến cắt nhau\": viết đủ các tính chất ra nháp, hầu như câu nào cũng dùng.", "sol": "$MA=MB$ và $OA=OB$ nên M, O cùng nằm trên trung trực của AB. Từ đó $OM\\perp AB$ tại trung điểm."},
+  {"id": "bon-diem", "ch": "hh-2", "src": "Hà Nội, bài IV.1", "q": "MA, MB là hai tiếp tuyến của (O). Chứng minh M, A, O, B cùng thuộc một đường tròn.", "o": ["Hai tam giác vuông MAO, MBO có chung cạnh huyền MO", "Chứng minh $MA=MB=OA=OB$", "Chứng minh $MO\\perp AB$", "Chứng minh tam giác MAB đều"], "sign": "Nhiều điểm cùng thuộc một đường tròn mà có góc vuông: tìm cạnh huyền chung, đó là đường kính.", "sol": "Bốn điểm cùng thuộc đường tròn đường kính MO, tâm là trung điểm của MO."},
+  {"id": "duong-kinh", "ch": "hh-2", "src": "TP.HCM, câu 6b", "q": "Kẻ đường kính BD của (O), C là một điểm khác trên (O). Viết ngay điều gì?", "o": ["$\\widehat{BCD}=90°$", "$\\widehat{CBD}=90°$", "$\\widehat{BDC}=90°$", "$BC=CD$"], "sign": "Thấy <b>đường kính</b> và một điểm trên đường tròn: có góc vuông tại điểm đó.", "sol": "Có góc vuông thì dùng được Pythagore, tỉ số lượng giác và tam giác đồng dạng."},
+  {"id": "cm-tiep-tuyen", "ch": "hh-2", "src": "Quảng Ninh, câu 5a", "q": "Tam giác ABC vuông tại A, đường tròn (O) đường kính AB. Chứng minh AC là tiếp tuyến của (O).", "o": ["Chỉ ra A thuộc (O) và $AC\\perp OA$", "Chỉ ra $AC=AB$", "Chỉ ra C nằm ngoài (O)", "Chỉ ra $OC=OB$"], "sign": "Chứng minh tiếp tuyến cần đủ hai ý: qua điểm thuộc đường tròn, vuông góc với bán kính tại đó.", "sol": "AB là đường kính nên A thuộc (O). $AC\\perp AB$ mà O thuộc AB nên $AC\\perp OA$."},
+  {"id": "dang-thuc-tich", "ch": "hh-2", "src": "Đà Nẵng, câu 5b", "q": "Chứng minh $HA\\cdot MP=HM\\cdot PA$. Nháp dòng đầu tiên thế nào?", "o": ["Viết thành tỉ số $\\dfrac{HM}{MP}=\\dfrac{HA}{PA}$ để xem cần tam giác nào", "Dùng Pythagore cho cả bốn đoạn", "Chứng minh $HA=HM$ và $MP=PA$", "Cho độ dài cụ thể rồi thử"], "sign": "Đẳng thức tích: đổi ra tỉ số. Tỉ số đến từ tam giác đồng dạng, Thalès hoặc đường phân giác.", "sol": "Bốn đoạn nằm trên hai cạnh và cạnh đáy của tam giác PAH nên đây là tính chất đường phân giác AM."},
+  {"id": "ghep-cung", "ch": "hh-2", "src": "Quảng Ninh, câu 6", "q": "Khung hình vuông cạnh 80 cm, bốn cung tròn 90° có tâm là bốn đỉnh, gặp nhau ở trung điểm các cạnh. Tính tổng độ dài bốn cung.", "o": ["Ghép thành một đường tròn bán kính 40 cm: $2\\pi\\cdot40$", "Một đường tròn bán kính 80 cm: $2\\pi\\cdot80$", "$\\pi\\cdot40^2$", "$4\\cdot2\\pi\\cdot40$"], "sign": "Bốn góc 90° cùng bán kính: ghép lại thành đúng một vòng tròn. Hỏi viền thì tính độ dài, hỏi phủ kín thì tính diện tích.", "sol": "$80\\pi\\approx251{,}2$ cm."},
+  {"id": "vanh-khuyen", "ch": "hh-2", "src": "Phú Thọ, câu 27", "q": "Vành khuyên: đường tròn lớn có đường kính 10 cm, đường tròn nhỏ có chu vi $6\\pi$ cm. Tính diện tích.", "o": ["Tìm $R=5$ và $r=3$ trước", "$\\pi(10^2-6^2)$", "$\\pi(5-3)^2$", "$10\\pi-6\\pi$"], "sign": "Công thức cần bán kính mà đề cho đường kính hoặc chu vi: đổi ra bán kính trước.", "sol": "$\\pi(25-9)=16\\pi$ cm²."},
+  {"id": "tiep-xuc", "ch": "hh-2", "src": "Phú Thọ, phần III câu 2", "q": "Đoạn thẳng MS tiếp xúc với đường tròn tâm O. Muốn tính MS, em vẽ thêm gì?", "o": ["Nối O với tiếp điểm T để có góc vuông", "Nối O với trung điểm của MS", "Vẽ đường kính song song với MS", "Vẽ thêm một đường tròn đi qua M và S"], "sign": "Thấy chữ \"tiếp xúc\", \"tiếp tuyến\": nối tâm với tiếp điểm.", "sol": "Hai tam giác OTM, OTS vuông tại T, dùng Pythagore: $MT\\approx40$, $TS\\approx16$, $MS\\approx56$ km."},
+  {"id": "noi-tiep-o-tam", "ch": "hh-3", "src": "", "q": "Góc nội tiếp $\\widehat{ACB}$ và góc ở tâm $\\widehat{AOB}=100°$ cùng chắn cung nhỏ AB. Tính $\\widehat{ACB}$.", "o": ["$50°$", "$100°$", "$200°$", "$80°$"], "sign": "Hai góc cùng chắn một cung: góc nội tiếp bằng nửa góc ở tâm.", "sol": "$\\widehat{ACB}=100°:2=50°$."},
+  {"id": "tu-giac-noi-tiep", "ch": "hh-3", "src": "", "q": "Tứ giác ABCD nội tiếp đường tròn, $\\widehat A=70°$. Tính $\\widehat C$.", "o": ["$110°$", "$70°$", "$140°$", "$35°$"], "sign": "Tứ giác nội tiếp: hai góc <b>đối</b> cộng lại bằng 180°.", "sol": "$180°-70°=110°$."},
+  {"id": "cm-noi-tiep", "ch": "hh-3", "src": "", "q": "Tam giác nhọn ABC có hai đường cao BE, CF cắt nhau tại H. Chứng minh tứ giác AEHF nội tiếp.", "o": ["$\\widehat{AEH}+\\widehat{AFH}=90°+90°=180°$", "Chứng minh $AE=AF$", "Chứng minh $EF\\parallel BC$", "Chứng minh $AH=EF$"], "sign": "Có đường cao là có góc vuông. Hai góc vuông đối nhau thì tổng 180°, tứ giác nội tiếp.", "sol": "AEHF nội tiếp đường tròn đường kính AH."},
+  {"id": "non-duong-sinh", "ch": "hh-4", "src": "", "q": "Hình nón có bán kính đáy 3 cm, chiều cao 4 cm. Tính diện tích xung quanh.", "o": ["Tìm đường sinh $l=\\sqrt{3^2+4^2}=5$ trước", "$\\pi\\cdot3\\cdot4$", "$2\\pi\\cdot3\\cdot4$", "$\\dfrac13\\pi\\cdot3^2\\cdot4$"], "sign": "$S_{xq}$ của hình nón cần đường sinh $l$, không phải chiều cao $h$.", "sol": "$S_{xq}=\\pi rl=\\pi\\cdot3\\cdot5=15\\pi$ cm²."},
+  {"id": "cau-duong-kinh", "ch": "hh-4", "src": "", "q": "Quả bóng hình cầu có đường kính 12 cm. Tính thể tích.", "o": ["$\\dfrac43\\pi\\cdot6^3$", "$\\dfrac43\\pi\\cdot12^3$", "$4\\pi\\cdot6^2$", "$\\dfrac13\\pi\\cdot6^3$"], "sign": "Gạch chân chữ \"đường kính\": chia đôi ngay ra bán kính.", "sol": "$288\\pi$ cm³. $4\\pi R^2$ là diện tích mặt cầu."},
+  {"id": "nuoc-dang", "ch": "hh-4", "src": "", "q": "Thả chìm hẳn một viên bi vào cốc nước hình trụ, nước chưa tràn. Tính mực nước dâng lên.", "o": ["Thể tích viên bi = thể tích phần nước dâng lên", "Bán kính viên bi = chiều cao nước dâng", "Diện tích viên bi = diện tích đáy cốc", "Mực nước dâng = đường kính viên bi"], "sign": "Thả vật, đổ nước, nấu chảy đúc lại: tìm thể tích không đổi.", "sol": "$\\pi r^2\\cdot h_{\\text{dâng}}=\\dfrac43\\pi R^3$ rồi tìm $h_{\\text{dâng}}$."},
+  {"id": "ngoai-tiep-vuong", "ch": "hh-5", "src": "", "q": "Tam giác vuông có hai cạnh góc vuông 6 cm và 8 cm. Tính bán kính đường tròn ngoại tiếp.", "o": ["Bằng nửa cạnh huyền", "Bằng cả cạnh huyền", "Bằng nửa cạnh góc vuông lớn", "Bằng nửa tổng hai cạnh góc vuông"], "sign": "Tam giác vuông nội tiếp đường tròn: cạnh huyền là đường kính.", "sol": "Cạnh huyền $\\sqrt{36+64}=10$ nên $R=5$ cm."},
+  {"id": "da-giac-deu", "ch": "hh-5", "src": "", "q": "Bát giác đều (8 cạnh) nội tiếp đường tròn (O). Phép quay tâm O góc nhỏ nhất biến nó thành chính nó là bao nhiêu độ?", "o": ["$360°:8=45°$", "$180°:8=22{,}5°$", "$360°:4=90°$", "$135°$"], "sign": "Đa giác đều $n$ cạnh: chia đều vòng tròn, mỗi phần $360°:n$.", "sol": "45°, rồi đến các bội của nó: 90°, 135°, ... Riêng $135°$ cũng là số đo mỗi góc của bát giác đều."},
+  {"id": "tan-so-tuong-doi", "ch": "tk-1", "src": "", "q": "Lớp 40 học sinh có 14 bạn đạt điểm 8. Tần số tương đối của điểm 8 là", "o": ["$\\dfrac{14}{40}$", "$\\dfrac8{40}$", "$\\dfrac{40}{14}$", "$\\dfrac{14}8$"], "sign": "\"Tương đối\" là so với tổng: số lần xuất hiện chia cho tổng số.", "sol": "$\\dfrac{14}{40}=35\\%$. Cộng tất cả các tần số tương đối phải ra 100%."},
+  {"id": "hai-xuc-xac", "ch": "tk-2", "src": "", "q": "Gieo đồng thời hai con xúc xắc cân đối. Tính xác suất tổng số chấm bằng 7. Mẫu số là bao nhiêu?", "o": ["$6\\cdot6=36$", "$6+6=12$", "$11$ (các tổng từ 2 đến 12)", "$6$"], "sign": "Hai hành động nối tiếp: nhân số khả năng. Các kết quả đem đếm phải có khả năng như nhau.", "sol": "Có 6 cặp tổng bằng 7 nên $P=\\dfrac6{36}=\\dfrac16$. Mười một tổng không đồng khả năng: tổng 7 dễ ra hơn tổng 2."},
+  {"id": "it-nhat-mot", "ch": "tk-2", "src": "", "q": "Tung hai đồng xu cân đối. Tính xác suất có <b>ít nhất một</b> mặt ngửa. Cách nhanh nhất?", "o": ["Lấy 1 trừ xác suất không có mặt ngửa nào", "$\\dfrac12+\\dfrac12=1$", "$\\dfrac12\\cdot\\dfrac12=\\dfrac14$", "$\\dfrac12$ vì chỉ có sấp hoặc ngửa"], "sign": "\"Ít nhất một\": tính phần ngược lại là \"không có cái nào\".", "sol": "$1-\\dfrac14=\\dfrac34$. Kiểm tra: NN, NS, SN là 3 trên 4 kết quả."}
+];
+const PXKEY='toan9_phanxa', PX_N=10, PX_DAT=2;
+let px=null;
+function pxLoad(){try{return JSON.parse(localStorage.getItem(PXKEY))||{}}catch(e){return{}}}
+function pxSave(p){try{localStorage.setItem(PXKEY,JSON.stringify(p))}catch(e){}}
+const pxPool=kind=>kind==='all'?PHANXA:PHANXA.filter(x=>EXAM_SETS[kind][1].includes(x.ch));
+// sai lần gần nhất (0) hỏi trước, rồi câu chưa gặp, rồi câu mới đúng ít lần
+function pxPick(kind){
+  const p=pxLoad(), rank=x=>p[x.id]===undefined?.5:p[x.id];
+  return shuffle(pxPool(kind).slice()).sort((a,b)=>rank(a)-rank(b)).slice(0,PX_N);
+}
+function pxShow(part){['start','run','end'].forEach(k=>$id('px-'+k).hidden=k!==part)}
+function pxStart(){
+  const p=pxLoad(), n=PHANXA.filter(x=>p[x.id]>=PX_DAT).length;
+  $id('px-stat').innerHTML=`<b>Đã thành phản xạ: ${n}/${PHANXA.length} tình huống.</b> Một tình huống được tính khi em đúng ${PX_DAT} lần liên tiếp.`;
+  px=null; pxShow('start');
+}
+function pxBegin(kind){
+  const items=shuffle(pxPick(kind)); // trộn để câu sai cũ không dồn hết lên đầu
+  px={kind,queue:items.map(x=>({x,again:false})),n:items.length,i:0,right:0,wrong:[],time:0};
+  pxShow('run'); pxNext();
+}
+function pxNext(){
+  if(px.i>=px.queue.length) return pxFinish();
+  const {x,again}=px.queue[px.i];
+  $id('px-pos').textContent=again?'Gặp lại câu đã sai':`Câu ${px.i+1}/${px.n}`;
+  $id('px-card').innerHTML=`<div class="practice-item"><div class="note-de">${x.src?'Đề '+x.src:chapterName(x.ch)}</div><div class="q">${x.q}</div>
+    <div class="note-de">Bước đầu tiên nên là gì?</div>${shuffle([0,1,2,3]).map(k=>`<button class="pxopt" data-k="${k}">${x.o[k]}</button>`).join('')}
+    <div id="px-fb" aria-live="polite"></div></div>`;
+  $id('px-card').querySelectorAll('.pxopt').forEach(b=>b.addEventListener('click',()=>pxAnswer(+b.dataset.k)));
+  mathIn($id('px-card')); px.t0=Date.now(); window.scrollTo(0,0);
+}
+function pxAnswer(k){
+  const {x,again}=px.queue[px.i], ok=k===0, sec=Math.max(1,Math.round((Date.now()-px.t0)/1000));
+  $id('px-card').querySelectorAll('.pxopt').forEach(b=>{b.disabled=true;const j=+b.dataset.k;if(j===0)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+  if(!again){
+    const p=pxLoad(); p[x.id]=ok?(p[x.id]||0)+1:0; pxSave(p);
+    px.time+=sec; if(ok) px.right++; else px.wrong.push(x);
+  }
+  if(!ok&&!again) px.queue.push({x,again:true});
+  px.i++;
+  $id('px-fb').innerHTML=`<div class="feedback ${ok?'ok':'no'}">${ok?'Đúng rồi, em nghĩ trong '+sec+' giây.':'Chưa đúng. Đáp án được viền xanh ở trên.'}</div>
+    <div class="tipbox"><b>Dấu hiệu:</b> ${x.sign}</div><div class="tipbox"><b>Giải tiếp:</b> ${x.sol}</div>
+    <p><button class="btn" id="px-next">${px.i<px.queue.length?'Câu tiếp theo':'Xem kết quả'}</button></p>`;
+  mathIn($id('px-fb')); $id('px-next').addEventListener('click',pxNext); $id('px-next').focus({preventScroll:true});
+  $id('px-fb').scrollIntoView({block:'nearest'});
+}
+function pxFinish(){
+  const chs=[...new Set(px.wrong.map(x=>x.ch))], kind=px.kind;
+  $id('px-end').innerHTML=`<div class="tipbox"><b>Đúng ngay lần đầu: ${px.right}/${px.n}</b><br>Trung bình ${Math.round(px.time/px.n)} giây mỗi câu.
+    ${chs.length?'<br>Nên xem lại:<div class="linkrow">'+chs.map(c=>`<a href="#${c}">${chapterName(c)}</a>`).join('')+'</div>':'<br>Em nhận ra hết các dấu hiệu trong lượt này.'}</div>
+    ${px.wrong.map(x=>`<div class="tipbox"><b>Cần nhớ:</b> ${x.sign}</div>`).join('')}
+    <p><button class="btn" id="px-more">Luyện lượt nữa</button> <button class="btn ghost" id="px-back">Về đầu mục</button></p>`;
+  mathIn($id('px-end')); px=null; pxShow('end'); window.scrollTo(0,0);
+  $id('px-more').addEventListener('click',()=>pxBegin(kind)); $id('px-back').addEventListener('click',pxStart);
+}
+document.querySelectorAll('[data-px]').forEach(b=>b.addEventListener('click',()=>pxBegin(b.dataset.px)));
+$id('px-quit').addEventListener('click',pxStart);
+
 // ---------- routing ----------
-const VALID=['home','de-thi','on-thi','thi-thu','ds-1','ds-2','ds-3','ds-4','ds-5','hh-1','hh-2','hh-3','hh-4','hh-5','tk-1','tk-2'];
+const VALID=['home','phan-xa','de-thi','on-thi','thi-thu','ds-1','ds-2','ds-3','ds-4','ds-5','hh-1','hh-2','hh-3','hh-4','hh-5','tk-1','tk-2'];
 function route(){
   let h=(location.hash||'#home').slice(1);
   if(!VALID.includes(h)) h='home';
@@ -2454,6 +2639,7 @@ function route(){
   if(h==='home') renderHomeProgress();
   if(PRACTICE[h]) buildPractice(h);
   if(h==='thi-thu') renderExamHistory();
+  if(h==='phan-xa'&&!px) pxStart();
   window.scrollTo(0,0);
   closeDrawer();
 }
