@@ -266,6 +266,23 @@ table.data th{background:var(--chip)}
       <summary>TP. Hồ Chí Minh · đề chính thức của Sở · thi 22/12/2026</summary>
       <p>Đề tự luận 90 phút, 6 câu. Lời giải dưới đây là lời giải tham khảo, chưa phải đáp án của Sở.</p>
       <div class="example">
+        <div class="q">Câu 1 (1 điểm): Rút gọn biểu thức $A=\sqrt8-2\sqrt{\dfrac92}+\sqrt{\left(1-\sqrt2\right)^2}$.</div>
+        <div class="tipbox"><b>Nhận diện:</b> rút gọn biểu thức chỉ có số của chương Căn bậc hai. Các căn đều đưa được về $\sqrt2$.</div>
+        <div class="step-row"><div class="n">1</div><div>$\sqrt8=\sqrt{4\cdot2}=2\sqrt2$<span class="why">Tách ra thừa số chính phương rồi đưa ra ngoài dấu căn</span></div></div>
+        <div class="step-row"><div class="n">2</div><div>$2\sqrt{\dfrac92}=2\cdot\dfrac3{\sqrt2}=2\cdot\dfrac{3\sqrt2}2=3\sqrt2$<span class="why">Nhân cả tử và mẫu với $\sqrt2$ để mẫu hết căn</span></div></div>
+        <div class="step-row"><div class="n">3</div><div>$\sqrt{\left(1-\sqrt2\right)^2}=\left|1-\sqrt2\right|=\sqrt2-1$<span class="why">$\sqrt{a^2}=|a|$. Vì $1&lt;\sqrt2$ nên $1-\sqrt2$ âm, bỏ dấu giá trị tuyệt đối phải đổi dấu. Đây là chỗ dễ mất điểm nhất của câu này</span></div></div>
+        <div class="step-row"><div class="n">4</div><div>$A=2\sqrt2-3\sqrt2+\sqrt2-1=-1$<span class="why">Cộng các căn giống nhau: $2-3+1=0$ nên $\sqrt2$ mất hết</span></div></div>
+      </div>
+      <div class="example">
+        <div class="q">Câu 2 (3 điểm): Giải các phương trình và bất phương trình sau:<br>a) $(2x-3)(x+4)=0$<br>b) $\dfrac{x+2}{x-2}-\dfrac1x=\dfrac{x^2+3}{x(x-2)}$<br>c) $3x-5>2(x+1)$</div>
+        <div class="tipbox"><b>Nhận diện:</b> ba dạng của chương Phương trình quy về bậc nhất, bất phương trình: phương trình tích, phương trình chứa ẩn ở mẫu, bất phương trình bậc nhất.</div>
+        <div class="step-row"><div class="n">a</div><div>$2x-3=0$ hoặc $x+4=0$, nên $x=\dfrac32$ hoặc $x=-4$<span class="why">Tích bằng 0 khi có ít nhất một thừa số bằng 0. Đừng nhân bung ra, sẽ khó hơn</span></div></div>
+        <div class="step-row"><div class="n">b</div><div>Điều kiện: $x\ne0$ và $x\ne2$<span class="why">Mẫu phải khác 0. Viết điều kiện trước khi quy đồng</span></div></div>
+        <div class="step-row"><div class="n">b</div><div>Mẫu chung $x(x-2)$: $x(x+2)-(x-2)=x^2+3$<span class="why">Giữ ngoặc ở $(x-2)$ vì phía trước là dấu trừ</span></div></div>
+        <div class="step-row"><div class="n">b</div><div>$x^2+2x-x+2=x^2+3 \Rightarrow x+2=3 \Rightarrow x=1$ (thỏa mãn điều kiện)<span class="why">$x^2$ ở hai vế triệt tiêu, còn lại phương trình bậc nhất</span></div></div>
+        <div class="step-row"><div class="n">c</div><div>$3x-5>2x+2 \Rightarrow 3x-2x>2+5 \Rightarrow x>7$<span class="why">Chuyển vế thì đổi dấu số hạng, còn chiều bất đẳng thức giữ nguyên. Chỉ khi nhân hoặc chia với số âm mới đổi chiều</span></div></div>
+      </div>
+      <div class="example">
         <div class="q">Câu 3 (1 điểm): Một cột đèn thẳng đứng vuông góc với mặt đất có bóng trên mặt đất dài 4,5 m. Các tia nắng mặt trời tạo với mặt đất một góc 55°. Tính chiều cao của cột đèn (làm tròn đến hàng phần mười của mét).</div>
         <svg class="diagram" viewBox="0 0 300 195"><line x1="60" y1="30" x2="60" y2="170" stroke="currentColor" stroke-width="3"/><line x1="30" y1="170" x2="270" y2="170" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="30" x2="158" y2="170" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/><text x="55" y="22" font-size="13" fill="currentColor">A</text><text x="55" y="187" font-size="13" fill="currentColor">B</text><text x="156" y="187" font-size="13" fill="currentColor">C</text><text x="42" y="105" font-size="13" fill="var(--primary)">h</text><text x="92" y="187" font-size="13" fill="currentColor">4,5 m</text><text x="126" y="163" font-size="13" fill="var(--accent)">55°</text><text x="128" y="95" font-size="13" fill="var(--accent)">tia nắng</text></svg>
         <div class="tipbox"><b>Nhận diện:</b> Dạng 4 của chương Hệ thức lượng. Cột đèn, bóng và tia nắng tạo thành tam giác vuông.</div>
@@ -280,6 +297,14 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">2</div><div>b) $\dfrac x3=\dfrac15(x+5) \Rightarrow 5x=3x+15 \Rightarrow x=7{,}5$<span class="why">Dịch câu "bán kính bằng một phần năm chiều dài"</span></div></div>
         <div class="step-row"><div class="n">3</div><div>Khu vườn: $7{,}5\cdot12{,}5=93{,}75$ m². Bồn hoa: $\dfrac{\pi\cdot7{,}5^2}9=6{,}25\pi$ m²<span class="why">Chiều dài là 7,5 + 5 = 12,5 m</span></div></div>
         <div class="step-row"><div class="n">4</div><div>Lát gạch: $93{,}75-6{,}25\pi\approx74{,}1$ m²<span class="why">Giữ $\pi$ đến bước cuối rồi mới bấm máy</span></div></div>
+      </div>
+      <div class="example">
+        <div class="q">Câu 5 (1 điểm): Theo kế hoạch, các học sinh lớp 9A được chia đều thành các nhóm, mỗi nhóm 6 học sinh để thực hành dự án. Đến ngày thực hành, do lớp vắng 2 học sinh nên giáo viên phải chia lại các nhóm, mỗi nhóm 5 học sinh. Khi đó số nhóm tăng thêm 1 so với kế hoạch ban đầu. Hỏi lớp 9A có bao nhiêu học sinh?</div>
+        <div class="tipbox"><b>Nhận diện:</b> hai đại lượng chưa biết (số học sinh, số nhóm) và hai tình huống (kế hoạch, thực tế) nên lập hệ hai phương trình.</div>
+        <div class="step-row"><div class="n">1</div><div>Gọi $x$ là số học sinh lớp 9A, $y$ là số nhóm theo kế hoạch ($x,y$ nguyên dương, $x>2$)<span class="why">Số người và số nhóm phải là số nguyên dương</span></div></div>
+        <div class="step-row"><div class="n">2</div><div>Kế hoạch: $x=6y$. Thực tế: $x-2=5(y+1)$<span class="why">Cả hai đều là: số học sinh = số người mỗi nhóm × số nhóm. Vắng 2 thì còn $x-2$, tăng 1 nhóm thì thành $y+1$</span></div></div>
+        <div class="step-row"><div class="n">3</div><div>Thế $x=6y$: $6y-2=5y+5 \Rightarrow y=7,\ x=42$ (thỏa mãn điều kiện)<span class="why">Đã có sẵn $x$ theo $y$ nên dùng phương pháp thế là nhanh nhất</span></div></div>
+        <div class="step-row"><div class="n">4</div><div>Thử lại: $42:6=7$ nhóm; $(42-2):5=8$ nhóm, đúng là tăng 1. Vậy lớp 9A có 42 học sinh<span class="why">Thử lại bằng lời văn của đề, chỉ mất vài giây</span></div></div>
       </div>
       <div class="example">
         <div class="q">Câu 6 (3 điểm): Từ A nằm ngoài (O; R) kẻ hai tiếp tuyến AB, AC. Gọi H là giao điểm của OA và BC. a) Chứng minh $OA\perp BC$ tại H. b) Kẻ đường kính BD. Chứng minh tam giác AHB đồng dạng với tam giác BCD và $AB=\dfrac{BC\cdot BD}{2CD}$. c) Cho $CD=\dfrac R2$. Tính AD theo R.</div>
