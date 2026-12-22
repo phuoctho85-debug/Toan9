@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "Toán 9 – Hiểu Bản Chất",
+ "short_name": "Toán 9",
+ "description": "Học Toán lớp 9 theo 4 bước, có đề thi thật và thi thử.",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6fb",
+ "theme_color": "#3457d5",
+ "icons": [
+  {
+   "src": "icon/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
