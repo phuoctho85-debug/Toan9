@@ -145,7 +145,7 @@ svg.diagram{width:100%;max-width:340px;display:block;margin:.6rem auto}
 .topbar-chapter a{color:var(--primary);text-decoration:none;font-size:.88rem}
 .lv{display:inline-block;border-radius:6px;padding:.05rem .45rem;font-size:.7rem;font-weight:700;background:var(--chip);color:var(--text);margin-right:.3rem}
 .lv3{background:var(--primary);color:var(--primary-ink)}
-.tablewrap{overflow-x:auto;margin:.6rem 0}
+.tablewrap{position:relative;overflow-x:auto;margin:.6rem 0}
 table.data{border-collapse:collapse;width:100%;font-size:.86rem}
 table.data th,table.data td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left}
 table.data th{background:var(--chip)}
@@ -973,6 +973,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">2</div><div>Tương tự $7-4\sqrt3=(2-\sqrt3)^2$. Tổng $=|2+\sqrt3|+|2-\sqrt3|=4$<span class="why">Có trị tuyệt đối, nhưng $2>\sqrt3$ nên bỏ được ngay</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-ds-1"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-ds-1">0/0</span></div>
       <div id="practice-ds-1"></div>
     </div>
@@ -1067,6 +1069,8 @@ table.data th{background:var(--chip)}
       </div>
       <div class="tipbox"><b>Lưu ý chương trình:</b> hàm số bậc nhất hiện được học ở lớp 8. Phần này giúp em ôn lại nền tảng để học hệ phương trình và bài toán parabol cắt đường thẳng.</div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-ds-2"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-ds-2">0/0</span></div>
       <div id="practice-ds-2"></div>
     </div>
@@ -1181,6 +1185,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">3</div><div>Dấu bằng khi $m=-\dfrac12$<span class="why"></span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-ds-3"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-ds-3">0/0</span></div>
       <div id="practice-ds-3"></div>
     </div>
@@ -1313,6 +1319,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">3</div><div>$x=\pm1,\ x=\pm2$<span class="why">Mỗi t dương cho hai giá trị x</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-ds-4"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-ds-4">0/0</span></div>
       <div id="practice-ds-4"></div>
     </div>
@@ -1421,6 +1429,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">3</div><div>Lớn nhất 100 m² khi $x=y=10$ m (hình vuông)<span class="why"></span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-ds-5"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-ds-5">0/0</span></div>
       <div id="practice-ds-5"></div>
     </div>
@@ -1530,6 +1540,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">4</div><div>$AC^2=CH\cdot BC=9\cdot13=117 \Rightarrow AC=\sqrt{117}=3\sqrt{13}$cm<span class="why">Áp dụng $b^2=ab'$, hoặc dùng Pythagore để kiểm tra chéo</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-hh-1"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-hh-1">0/0</span></div>
       <div id="practice-hh-1"></div>
     </div>
@@ -1661,6 +1673,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">3</div><div>$S=16\pi\approx50{,}3$ cm²<span class="why">Không cần tìm riêng R và r</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-hh-2"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-hh-2">0/0</span></div>
       <div id="practice-hh-2"></div>
     </div>
@@ -1781,6 +1795,8 @@ table.data th{background:var(--chip)}
         <div class="tipbox"><b>Cách làm bài hình trong đề:</b> vẽ hình to và đúng, đánh dấu góc vuông và đoạn bằng nhau; làm câu a, b thật chắc; câu cuối luôn thử dùng lại kết quả các câu trước.</div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-hh-3"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-hh-3">0/0</span></div>
       <div id="practice-hh-3"></div>
     </div>
@@ -1883,6 +1899,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">2</div><div>$\dfrac{V_c}{V_t}=\dfrac{\frac43\pi R^3}{2\pi R^3}=\dfrac23$<span class="why">Kết quả nổi tiếng của Ác-si-mét, đúng với mọi R</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-hh-4"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-hh-4">0/0</span></div>
       <div id="practice-hh-4"></div>
     </div>
@@ -1960,6 +1978,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">4</div><div>$\dfrac{AB}{AH}=\dfrac{AD}{AC} \Rightarrow AD=\dfrac{13\cdot15}{12}=16{,}25 \Rightarrow R=8{,}125$<span class="why">Tổng quát: $R=\dfrac{abc}{4S}$</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-hh-5"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-hh-5">0/0</span></div>
       <div id="practice-hh-5"></div>
     </div>
@@ -2045,7 +2065,7 @@ table.data th{background:var(--chip)}
       </div>
       <div class="example">
         <div class="q">Ví dụ 3 (Dạng 3, 4): Chiều cao (cm) của 40 học sinh: $[150;155)$ có 5 bạn, $[155;160)$ có 12, $[160;165)$ có 15, $[165;170)$ có 8. Ước lượng chiều cao trung bình. Bạn cao đúng 160 cm thuộc nhóm nào?</div>
-        <div class="step-row"><div class="n">1</div><div>Giá trị đại diện: $152{,}5;\ 157{,}5;\ 162{,}5;\ 167{,}5$<span class="why">Không biết chiều cao từng bạn nên lấy điểm giữa làm đại diện</span></div></div>
+        <div class="step-row"><div class="n">1</div><div>Giá trị đại diện: $152{,}5$; $157{,}5$; $162{,}5$; $167{,}5$<span class="why">Không biết chiều cao từng bạn nên lấy điểm giữa làm đại diện</span></div></div>
         <div class="step-row"><div class="n">2</div><div>Tổng: $152{,}5\cdot5$ $+\ 157{,}5\cdot12$ $+\ 162{,}5\cdot15$ $+\ 167{,}5\cdot8$ $=6430$. Vậy $\overline x\approx\dfrac{6430}{40}=160{,}75$ cm<span class="why"></span></div></div>
         <div class="step-row"><div class="n">3</div><div>160 cm thuộc nhóm $[160;165)$<span class="why">Ngoặc vuông là lấy, ngoặc tròn là không lấy</span></div></div>
       </div>
@@ -2072,6 +2092,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">2</div><div>Thực tế: $\dfrac{5}{95}\approx5{,}3\%$<span class="why">Luôn nhìn xem trục đứng bắt đầu từ đâu trước khi so sánh độ cao cột</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-tk-1"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-tk-1">0/0</span></div>
       <div id="practice-tk-1"></div>
     </div>
@@ -2227,6 +2249,8 @@ table.data th{background:var(--chip)}
         <div class="step-row"><div class="n">2</div><div>Bình thắng với xác suất $\dfrac34$. Trò chơi không công bằng<span class="why">Nếu đổi "tích" thành "tổng" thì mỗi người thắng với xác suất $\dfrac12$, công bằng</span></div></div>
       </div>
 
+      <div class="sectitle"><span class="dot"></span>Vận dụng thực tế và tìm chỗ sai</div>
+      <div id="vd-tk-2"></div>
       <div class="sectitle"><span class="dot"></span>Tự luyện <span class="score-pill" id="score-tk-2">0/0</span></div>
       <div id="practice-tk-2"></div>
     </div>
@@ -3076,6 +3100,43 @@ function buildDien(ch){
     mathIn(el); buoc(0);
   });
 }
+// vận dụng thực tế (xem lời giải khi đã thử) và bài giải có một bước sai để học sinh tìm; k là vị trí bước sai, tính từ 0
+const VANDUNG={
+"ds-1":{"q": "Một vật rơi từ độ cao $h$ mét thì chạm đất sau $t=\\sqrt{\\dfrac h5}$ giây (bỏ qua sức cản không khí). a) Rơi từ độ cao 45 m mất bao lâu? b) Vật rơi mất 2 giây thì ở độ cao nào? c) Độ cao gấp 4 lần thì thời gian gấp mấy lần?", "b": [["a) $t=\\sqrt{\\dfrac{45}5}=\\sqrt9=3$ (giây)", "Biết $h$, chỉ việc thay vào công thức"], ["b) $\\sqrt{\\dfrac h5}=2 \\Rightarrow \\dfrac h5=4 \\Rightarrow h=20$ (m)", "Muốn gỡ dấu căn thì bình phương, vì bình phương là phép ngược của căn"], ["c) $\\sqrt{\\dfrac{4h}5}=\\sqrt4\\cdot\\sqrt{\\dfrac h5}=2t$: thời gian chỉ gấp 2 lần", "Căn của một tích bằng tích các căn, nên số 4 ra ngoài thành 2"]], "cot": "Dấu căn làm \"chậm\" sự tăng: bên trong gấp 4 thì kết quả gấp 2, bên trong gấp 9 thì kết quả gấp 3.", "sai": [{"q": "Rút gọn $A=\\sqrt{(x-3)^2}+x$ với $x&lt;3$.", "b": ["$A=|x-3|+x$", "$|x-3|=x-3$ nên $A=x-3+x$", "$A=2x-3$"], "k": 1, "vi": "Với $x&lt;3$ thì $x-3$ là số âm, mà giá trị tuyệt đối không thể âm.", "sua": "$|x-3|=3-x$ nên $A=3-x+x=3$.", "thu": "Thay $x=0$ vào đề: $\\sqrt9+0=3$. Thay vào kết quả sai: $2\\cdot0-3=-3$. Lệch nhau là biết sai."}, {"q": "Tính $B=\\sqrt{25\\cdot4}+\\sqrt{9+16}$.", "b": ["$\\sqrt{25\\cdot4}=\\sqrt{25}\\cdot\\sqrt4=5\\cdot2=10$", "$\\sqrt{9+16}=\\sqrt9+\\sqrt{16}=3+4=7$", "$B=10+7=17$"], "k": 1, "vi": "Căn tách được qua phép nhân, không tách được qua phép cộng.", "sua": "$\\sqrt{9+16}=\\sqrt{25}=5$ nên $B=15$.", "thu": "Bình phương lại: $7^2=49$, không phải 25."}]},
+"ds-2":{"q": "Gói cước A: 50 nghìn đồng mỗi tháng, gọi thêm 1 nghìn đồng/phút. Gói B: 20 nghìn đồng mỗi tháng, gọi 2 nghìn đồng/phút. Gọi bao nhiêu phút một tháng thì nên chọn gói A?", "b": [["Gọi $x$ là số phút. Tiền gói A: $y=x+50$. Tiền gói B: $y=2x+20$ (nghìn đồng)", "Phí cố định là $b$, giá mỗi phút là $a$"], ["Hai gói bằng tiền khi $x+50=2x+20 \\Rightarrow x=30$", "Đó là chỗ hai đường thẳng cắt nhau"], ["Gọi trên 30 phút thì chọn gói A, dưới 30 phút thì chọn gói B", "Gói B có độ dốc lớn hơn nên sau điểm cắt nó tăng nhanh hơn. Thử $x=40$: A là 90, B là 100"]], "cot": "So hai gói giá là so \"điểm xuất phát\" với \"độ dốc\". Dùng ít thì điểm xuất phát thấp có lợi, dùng nhiều thì độ dốc nhỏ có lợi.", "sai": [{"q": "Viết phương trình đường thẳng đi qua $A(1;2)$ và $B(3;8)$.", "b": ["$a=\\dfrac{3-1}{8-2}=\\dfrac13$", "Thay A: $2=\\dfrac13+b \\Rightarrow b=\\dfrac53$", "Đường thẳng cần tìm: $y=\\dfrac13x+\\dfrac53$"], "k": 0, "vi": "Độ dốc là $y$ tăng bao nhiêu khi $x$ tăng 1, nên hiệu của $y$ phải ở trên tử.", "sua": "$a=\\dfrac{8-2}{3-1}=3$, thay A được $b=-1$. Đường thẳng là $y=3x-1$.", "thu": "Thử điểm còn lại là B: $\\dfrac13\\cdot3+\\dfrac53=\\dfrac83$, không phải 8."}, {"q": "Tìm $m$ để đường thẳng $y=(m^2-3)x+m$ song song với $y=x+2$.", "b": ["Hệ số góc bằng nhau: $m^2-3=1$", "$m^2=4 \\Rightarrow m=2$ hoặc $m=-2$", "Vậy nhận cả hai giá trị $m=2$ và $m=-2$"], "k": 2, "vi": "Song song còn cần $b$ khác nhau. Với $m=2$, đường thẳng là $y=x+2$, trùng luôn với đường đã cho.", "sua": "Thêm điều kiện $m\\ne2$. Vậy chỉ có $m=-2$.", "thu": "Thay từng giá trị tìm được trở lại đề, viết hẳn đường thẳng ra để nhìn."}]},
+"ds-3":{"q": "Ca nô xuôi dòng 48 km hết 2 giờ, ngược dòng đúng quãng đó hết 3 giờ. Tính vận tốc của ca nô khi nước yên lặng và vận tốc dòng nước.", "b": [["Gọi vận tốc ca nô khi nước yên lặng là $x$, vận tốc dòng nước là $y$ (km/h), $x>y>0$", "Phải có $x>y$ thì ca nô mới ngược dòng được"], ["Xuôi: $x+y=48:2=24$. Ngược: $x-y=48:3=16$", "Xuôi dòng nước đẩy thêm nên cộng, ngược dòng nước cản nên trừ"], ["Cộng hai phương trình: $2x=40 \\Rightarrow x=20$, suy ra $y=4$", "$y$ và $-y$ triệt tiêu nên cộng là nhanh nhất"], ["Ca nô 20 km/h, dòng nước 4 km/h", "Thử lại: xuôi 24 km/h đi 2 giờ được 48 km, ngược 16 km/h đi 3 giờ được 48 km"]], "cot": "Hai điều chưa biết thì cần hai câu chuyện khác nhau. Mỗi câu chuyện (xuôi, ngược) cho một phương trình.", "sai": [{"q": "Giải hệ $\\begin{cases}2x+3y=7\\\\2x-y=3\\end{cases}$", "b": ["Trừ từng vế: $(2x+3y)-(2x-y)=7-3$", "$2y=4 \\Rightarrow y=2$", "Thay vào phương trình đầu: $2x+6=7 \\Rightarrow x=0{,}5$"], "k": 1, "vi": "Trừ đi $-y$ là cộng thêm $y$: $3y-(-y)=4y$.", "sua": "$4y=4 \\Rightarrow y=1$, thay vào được $x=2$.", "thu": "Thay vào phương trình thứ hai, phương trình chưa dùng để tìm $x$: $2\\cdot0{,}5-2=-1$, không phải 3."}, {"q": "Tháng một hai tổ làm được 500 sản phẩm. Tháng hai tổ I vượt 10%, tổ II vượt 20% nên cả hai làm được 570 sản phẩm. Hỏi tháng một mỗi tổ làm được bao nhiêu?", "b": ["Gọi số sản phẩm tháng một là $x$ và $y$: $x+y=500$", "Tháng hai: $10\\%x+20\\%y=570$", "Giải hệ được $y=5200$ và $x=-4700$"], "k": 1, "vi": "$10\\%x$ mới là phần làm thêm, còn 570 là tất cả sản phẩm của tháng hai.", "sua": "$1{,}1x+1{,}2y=570$ (hoặc phần làm thêm: $0{,}1x+0{,}2y=70$). Giải được $x=300,\\ y=200$.", "thu": "Số sản phẩm ra số âm là dấu hiệu lập phương trình sai, không phải giải sai."}]},
+"ds-4":{"q": "Cổng vòm có dạng parabol $y=-\\dfrac12x^2$ (đơn vị mét, đỉnh cổng là gốc O), hai chân cổng cách nhau 8 m. Xe tải rộng 4 m, cao 5,5 m đi vào chính giữa. Xe có qua được không?", "b": [["Chân cổng ở $x=4$: $y=-\\dfrac12\\cdot16=-8$. Cổng cao 8 m", "Gốc O ở đỉnh nên mặt đất nằm phía dưới, tung độ âm"], ["Xe rộng 4 m đi giữa thì mép xe ở $x=2$: $y=-\\dfrac12\\cdot4=-2$", "Chỗ dễ vướng nhất là hai góc trên của xe, không phải giữa nóc"], ["Tại đó cổng cao $8-2=6$ (m). Vì $6>5{,}5$ nên xe qua được", "So chiều cao cổng ngay tại mép xe với chiều cao xe"]], "cot": "Parabol đối xứng nên chỉ cần xét một bên. Đổi câu hỏi \"có lọt không\" thành \"tại $x=2$ cổng cao bao nhiêu\".", "sai": [{"q": "Giải phương trình $x^2=3x$.", "b": ["Viết lại: $x\\cdot x=3\\cdot x$", "Chia hai vế cho $x$ được $x=3$", "Vậy phương trình có một nghiệm $x=3$"], "k": 1, "vi": "$x$ có thể bằng 0, mà không được chia cho 0. Chia như vậy là làm mất nghiệm $x=0$.", "sua": "$x^2-3x=0 \\Rightarrow x(x-3)=0 \\Rightarrow x=0$ hoặc $x=3$.", "thu": "Phương trình bậc hai khuyết $c$ luôn có nghiệm 0. Thử: $0^2=3\\cdot0$ đúng."}, {"q": "Giải phương trình $2x^2-3x-5=0$.", "b": ["$a=2,\\ b=-3,\\ c=-5$", "$\\Delta=-3^2-4\\cdot2\\cdot(-5)=-9+40=31$", "$x=\\dfrac{3\\pm\\sqrt{31}}4$"], "k": 1, "vi": "$b^2$ là bình phương của cả số $-3$, phải viết $(-3)^2=9$.", "sua": "$\\Delta=9+40=49$ nên $x=\\dfrac{3\\pm7}4$, tức $x=\\dfrac52$ hoặc $x=-1$.", "thu": "$b^2$ không bao giờ âm. Nhẩm nhanh: $a-b+c=2+3-5=0$ nên phải có nghiệm $-1$."}]},
+"ds-5":{"q": "Điểm môn Toán của Lan: ba bài thường xuyên 7; 8; 6 (hệ số 1), giữa kì 7 (hệ số 2), cuối kì hệ số 3. Bài thi chấm lẻ đến 0,25. Cuối kì Lan cần ít nhất mấy điểm để trung bình môn đạt từ 7,5 (tính theo số chưa làm tròn)?", "b": [["Gọi điểm cuối kì là $x$ ($0\\le x\\le10$). Trung bình: $\\dfrac{7+8+6+2\\cdot7+3x}{8}=\\dfrac{35+3x}8$", "Tổng hệ số là $3+2+3=8$, không phải 5 bài"], ["$\\dfrac{35+3x}8\\ge7{,}5 \\Rightarrow 35+3x\\ge60$", "\"Đạt từ 7,5\" là $\\ge$. Nhân với 8 dương nên giữ chiều"], ["$3x\\ge25 \\Rightarrow x\\ge8{,}33...$", "Chia cho 3 dương nên giữ chiều"], ["Lan cần ít nhất 8,5 điểm", "Điểm chấm lẻ 0,25 nên phải lấy mức kế tiếp lớn hơn 8,33. Điểm 8,25 vẫn thiếu"]], "cot": "Câu hỏi \"ít nhất\", \"tối đa\" là bất phương trình. Giải xong phải quay lại đời thật để chọn số phù hợp.", "sai": [{"q": "Giải bất phương trình $-2x+6>0$.", "b": ["$-2x>-6$", "Chia hai vế cho $-2$: $x>3$", "Vậy các số lớn hơn 3 là nghiệm, chẳng hạn $x=4$"], "k": 1, "vi": "Chia cho số âm thì phải đổi chiều.", "sua": "$x&lt;3$.", "thu": "Thử ngay $x=4$: $-8+6=-2$, không lớn hơn 0."}, {"q": "Giải phương trình $\\dfrac{2x-1}{x-1}-1=\\dfrac1{x-1}$.", "b": ["Điều kiện: $x\\ne1$", "Khử mẫu: $2x-1-(x-1)=1$", "Thu gọn: $x=1$", "Vậy phương trình có nghiệm $x=1$"], "k": 3, "vi": "$x=1$ vi phạm điều kiện, làm mẫu bằng 0.", "sua": "Loại $x=1$. Phương trình vô nghiệm.", "thu": "Viết điều kiện ở đầu bài rồi gạch chân. Dòng cuối luôn là dòng đối chiếu."}]},
+"hh-1":{"q": "Thang dài 4 m dựa vào tường. Để không trượt, thang nên tạo với mặt đất góc khoảng 75°. Chân thang phải đặt cách tường bao nhiêu và đầu thang chạm tới độ cao nào?", "b": [["Tường vuông góc với đất nên có tam giác vuông, cạnh huyền là thang dài 4 m", "Vẽ hình trước, đánh dấu góc 75° ở chân thang"], ["Chân thang cách tường: $4\\cos75°\\approx1{,}04$ (m)", "Khoảng cách này kề góc 75° nên dùng cos"], ["Đầu thang cao: $4\\sin75°\\approx3{,}86$ (m)", "Độ cao đối diện góc 75° nên dùng sin"]], "cot": "Chọn sin hay cos chỉ cần hỏi: cạnh cần tìm đối diện hay nằm kề góc đã biết?", "sai": [{"q": "Tam giác ABC vuông tại A, $BC=10$ cm, $\\widehat B=40°$. Tính AC.", "b": ["BC là cạnh huyền, AC là cạnh đối của góc B", "$AC=BC\\cdot\\cos40°$", "$AC\\approx7{,}66$ cm"], "k": 1, "vi": "Cạnh đối của góc B phải đi với sin. Lấy cos thì ra cạnh AB.", "sua": "$AC=10\\sin40°\\approx6{,}43$ cm.", "thu": "Góc B bằng 40°, góc C bằng 50°. Góc nhỏ hơn đối diện cạnh nhỏ hơn nên AC phải ngắn hơn AB."}, {"q": "Tam giác ABC vuông tại A, $AB=3$, $AC=4$. Tính góc B.", "b": ["$\\tan B=\\dfrac{AC}{AB}=\\dfrac43$", "Bấm máy: $\\tan\\dfrac43\\approx0{,}023$ nên $\\widehat B\\approx0{,}023°$", "$\\widehat C=90°-\\widehat B\\approx89{,}98°$"], "k": 1, "vi": "Đang biết tỉ số, cần tìm góc, nên phải bấm phép ngược.", "sua": "Bấm SHIFT tan $\\dfrac43$ được $\\widehat B\\approx53{,}1°$, suy ra $\\widehat C\\approx36{,}9°$.", "thu": "Hai cạnh góc vuông 3 và 4 gần bằng nhau nên góc phải gần 45°, không thể gần 0°."}]},
+"hh-2":{"q": "Ống cống tròn nằm ngang, bán kính 50 cm. Mặt nước trong ống rộng 80 cm và nước chưa tới nửa ống. Chỗ nước sâu nhất là bao nhiêu?", "b": [["Cắt ngang ống: mặt nước là dây $AB=80$ cm của đường tròn $(O;50\\text{ cm})$", "Bề mặt nước phẳng nên nhìn từ mặt cắt là một đoạn thẳng"], ["Kẻ $OH\\perp AB$ thì $HA=40$, $OH=\\sqrt{50^2-40^2}=30$ (cm)", "Chìa khóa của chương: tam giác vuông gồm $R$, $d$ và nửa dây"], ["Nước sâu nhất: $50-30=20$ (cm)", "Nước nằm dưới tâm nên lấy bán kính trừ $OH$. Nếu nước quá nửa ống thì cộng"]], "cot": "Ống nước, cầu vòm, bánh xe lún: cứ có một dây cắt ngang đường tròn là vẽ tam giác vuông từ tâm.", "sai": [{"q": "Đường tròn $(O;10\\text{ cm})$ có dây $AB=8$ cm. Tính khoảng cách từ O đến AB.", "b": ["Kẻ $OH\\perp AB$, H là trung điểm của AB", "$OH^2=OA^2-AB^2=100-64=36$", "$OH=6$ cm"], "k": 1, "vi": "Tam giác vuông OHA có cạnh HA là nửa dây, không phải cả dây AB.", "sua": "$OH^2=100-4^2=84 \\Rightarrow OH\\approx9{,}17$ cm.", "thu": "Viết tên ba đỉnh của tam giác vuông trước khi dùng Pythagore: O, H, A. Trong đó không có cạnh AB."}, {"q": "Hai đường tròn bán kính 5 cm và 3 cm, hai tâm cách nhau 1 cm. Chúng có mấy điểm chung?", "b": ["$R+r=5+3=8$", "$1&lt;8$ nên hai đường tròn cắt nhau", "Vậy có 2 điểm chung"], "k": 1, "vi": "Cắt nhau cần cả hai điều kiện: $R-r&lt;d&lt;R+r$. Ở đây $R-r=2$ mà $d=1$.", "sua": "$d&lt;R-r$ nên đường tròn nhỏ nằm hẳn trong đường tròn lớn: không có điểm chung.", "thu": "Vẽ nhanh ra nháp: tâm gần sát nhau thì hình nhỏ nằm lọt bên trong."}]},
+"hh-3":{"q": "Quạt giấy mở ra góc 150°. Nan quạt dài 25 cm, giấy chỉ dán từ chỗ cách tâm 10 cm trở ra. Tính diện tích giấy của một mặt quạt.", "b": [["Phần giấy = hình quạt bán kính 25 cm bỏ đi hình quạt bán kính 10 cm, cùng góc 150°", "Hình lạ thì tìm cách cộng hoặc trừ hình quen"], ["$S=\\dfrac{150}{360}\\cdot\\pi\\cdot25^2-\\dfrac{150}{360}\\cdot\\pi\\cdot10^2$", "Hình quạt 150° chiếm $\\dfrac{150}{360}$ hình tròn"], ["$S=\\dfrac5{12}\\pi\\,(625-100)=218{,}75\\pi\\approx687$ (cm²)", "Đặt nhân tử chung để chỉ làm tròn một lần ở cuối"]], "cot": "Không cần nhớ công thức riêng: hỏi \"góc này chiếm mấy phần của 360°\" rồi nhân với cả hình tròn.", "sai": [{"q": "A, B, C thuộc đường tròn (O), A nằm trên cung lớn BC, $\\widehat{BOC}=100°$. Tính $\\widehat{BAC}$.", "b": ["Hai góc BAC và BOC cùng chắn cung nhỏ BC", "Cùng chắn một cung nên $\\widehat{BAC}=\\widehat{BOC}=100°$", "Vậy tam giác ABC có góc A tù"], "k": 1, "vi": "Hai góc nội tiếp cùng chắn một cung mới bằng nhau. Ở đây BOC là góc ở tâm.", "sua": "$\\widehat{BAC}=\\dfrac12\\widehat{BOC}=50°$.", "thu": "Đỉnh ở tâm thì gần dây BC hơn nên nhìn góc rộng hơn. Hai góc không thể bằng nhau."}, {"q": "Tính diện tích hình quạt tròn bán kính 6 cm, góc ở tâm 60°.", "b": ["Hình quạt chiếm $\\dfrac{60}{360}=\\dfrac16$ hình tròn", "$S=\\dfrac16\\cdot2\\pi\\cdot6=2\\pi$", "Vậy $S=2\\pi\\approx6{,}28$ cm²"], "k": 1, "vi": "$2\\pi R$ là chu vi. Lấy một phần sáu chu vi thì ra độ dài cung.", "sua": "$S=\\dfrac16\\cdot\\pi\\cdot6^2=6\\pi\\approx18{,}85$ cm².", "thu": "Diện tích phải có bình phương: cm nhân cm mới ra cm²."}]},
+"hh-4":{"q": "Cốc giấy hình nón có bán kính miệng 4 cm, sâu 9 cm. Bình nước 1,5 lít rót được mấy cốc đầy?", "b": [["Một cốc: $V=\\dfrac13\\pi\\cdot4^2\\cdot9=48\\pi\\approx150{,}8$ (cm³)", "Hỏi chứa được bao nhiêu là hỏi thể tích, nên dùng chiều cao $h$"], ["Đổi 1,5 lít = 1500 cm³", "1 lít = 1 dm³ = 1000 cm³. Phải cùng đơn vị mới chia được"], ["$1500:150{,}8\\approx9{,}95$, vậy được 9 cốc đầy", "Cốc thứ 10 chưa đầy nên làm tròn xuống, dù 9,95 rất gần 10"]], "cot": "Đọc kỹ câu hỏi: \"chứa bao nhiêu\" là thể tích, \"cần bao nhiêu giấy, sơn\" là diện tích.", "sai": [{"q": "Hình nón có $r=3$ cm, $h=4$ cm. Tính diện tích xung quanh và thể tích.", "b": ["Công thức: $S_{xq}=\\pi rl$, $V=\\dfrac13\\pi r^2h$", "$S_{xq}=\\pi\\cdot3\\cdot4=12\\pi$ (cm²)", "$V=\\dfrac13\\pi\\cdot9\\cdot4=12\\pi$ (cm³)"], "k": 1, "vi": "Số 4 là chiều cao $h$, còn công thức cần đường sinh $l$.", "sua": "$l=\\sqrt{3^2+4^2}=5$ nên $S_{xq}=\\pi\\cdot3\\cdot5=15\\pi$ (cm²).", "thu": "Đường sinh là cạnh huyền nên luôn dài hơn chiều cao. Ghi rõ $h=...$, $l=...$ trước khi thay số."}, {"q": "Quả bóng hình cầu có đường kính 6 cm. Tính thể tích.", "b": ["Công thức: $V=\\dfrac43\\pi R^3$", "$V=\\dfrac43\\pi\\cdot6^3=288\\pi$", "$V\\approx904{,}8$ cm³"], "k": 1, "vi": "Số 6 là đường kính, bán kính chỉ bằng 3.", "sua": "$V=\\dfrac43\\pi\\cdot3^3=36\\pi\\approx113{,}1$ cm³.", "thu": "Quả bóng nằm lọt trong hộp lập phương cạnh 6, thể tích hộp là $6^3=216$ cm³. Bóng không thể lớn hơn hộp."}]},
+"hh-5":{"q": "Ba nhà A, B, C tạo thành tam giác vuông tại A, $AB=60$ m, $AC=80$ m. Đào một giếng cách đều ba nhà thì đặt ở đâu, cách mỗi nhà bao nhiêu?", "b": [["Cách đều ba đỉnh nên giếng ở tâm đường tròn ngoại tiếp tam giác ABC", "Tâm này là giao ba đường trung trực"], ["Tam giác vuông nên tâm là trung điểm của cạnh huyền BC", "Góc A bằng 90° là góc nội tiếp chắn nửa đường tròn, nên BC là đường kính"], ["$BC=\\sqrt{60^2+80^2}=100$, giếng cách mỗi nhà $100:2=50$ (m)", "Bán kính bằng nửa cạnh huyền"]], "cot": "Cách đều ba nhà (ba đỉnh) thì dùng đường trung trực. Cách đều ba con đường (ba cạnh) thì dùng đường phân giác.", "sai": [{"q": "Tính bán kính đường tròn nội tiếp tam giác đều cạnh 6 cm.", "b": ["Đường cao: $6\\cdot\\dfrac{\\sqrt3}2=3\\sqrt3$ cm", "Bán kính nội tiếp bằng $\\dfrac23$ đường cao: $r=2\\sqrt3$ cm", "Vậy $r\\approx3{,}46$ cm"], "k": 1, "vi": "Tâm cách đỉnh $\\dfrac23$ đường cao, đó là bán kính ngoại tiếp $R$.", "sua": "$r=\\dfrac13\\cdot3\\sqrt3=\\sqrt3\\approx1{,}73$ cm.", "thu": "Đường tròn nội tiếp nằm trong tam giác nên đường kính $2r$ phải nhỏ hơn đường cao. Ở đây $6{,}93>5{,}2$."}, {"q": "Tính mỗi góc của hình bát giác đều (8 cạnh).", "b": ["Tổng các góc: $8\\cdot180°=1440°$", "Mỗi góc: $1440°:8=180°$", "Vậy mỗi góc bằng 180°"], "k": 0, "vi": "Kẻ các đường chéo từ một đỉnh, hình 8 cạnh chỉ chia được thành 6 tam giác.", "sua": "Tổng là $(8-2)\\cdot180°=1080°$, mỗi góc $1080°:8=135°$.", "thu": "Góc 180° là góc bẹt, hai cạnh thẳng hàng thì không tạo thành đỉnh."}]},
+"tk-1":{"q": "Cửa hàng bán 200 đôi giày trong tháng: cỡ 38 có 24 đôi, cỡ 39 có 50, cỡ 40 có 76, cỡ 41 có 36, cỡ 42 có 14. Tháng sau nhập 500 đôi thì nên nhập bao nhiêu đôi cỡ 40?", "b": [["Tần số tương đối của cỡ 40: $\\dfrac{76}{200}\\cdot100\\%=38\\%$", "Hai tháng khác tổng số nên phải chuyển sang phần trăm"], ["Số đôi cỡ 40: $38\\%\\cdot500=190$ (đôi)", "Coi như tỉ lệ khách mua tháng sau gần giống tháng này"], ["Nên nhập khoảng 190 đôi cỡ 40", "Đây là dự đoán từ số liệu cũ, không phải con số chắc chắn"]], "cot": "Ở đây cỡ giày trung bình không giúp gì, vì không ai mua \"cỡ trung bình\". Tần số tương đối mới trả lời được câu hỏi nhập hàng.", "sai": [{"q": "Điểm của 20 bạn: 10 bạn điểm 7, 5 bạn điểm 8, 5 bạn điểm 10. Tính điểm trung bình.", "b": ["Tổng số bạn: $10+5+5=20$", "Trung bình: $\\dfrac{7+8+10}3\\approx8{,}33$", "Vậy điểm trung bình khoảng 8,33"], "k": 1, "vi": "Có tới 10 bạn điểm 7, nên điểm 7 phải được tính 10 lần.", "sua": "$\\dfrac{7\\cdot10+8\\cdot5+10\\cdot5}{20}=\\dfrac{160}{20}=8$.", "thu": "Nửa số bạn được 7 nên trung bình phải bị kéo về phía 7."}, {"q": "Trong 40 học sinh có 18 bạn đi xe đạp. Phần \"xe đạp\" trên biểu đồ hình quạt có góc bao nhiêu độ?", "b": ["Tần số tương đối: $\\dfrac{18}{40}=45\\%$", "Góc của hình quạt là 45°", "Vẽ hình quạt có góc ở tâm 45°"], "k": 1, "vi": "Cả hình tròn là 100% nhưng có 360°, nên phần trăm không phải là số độ.", "sua": "$45\\%\\cdot360°=162°$.", "thu": "45% là gần một nửa nên hình quạt phải gần nửa hình tròn. Góc 45° chỉ là một phần tám."}]},
+"tk-2":{"q": "Trò chơi ở hội chợ: hộp có 10 thẻ ghi số 1 đến 10, mỗi lượt trả 5 nghìn đồng và rút một thẻ rồi trả lại. Rút được số chia hết cho 5 thì nhận 20 nghìn đồng. Có nên chơi nhiều lượt không?", "b": [["Có 10 kết quả đồng khả năng, thuận lợi là thẻ 5 và thẻ 10: $P=\\dfrac2{10}=\\dfrac15$", "Liệt kê ra để đếm cho chắc"], ["Chơi 100 lượt thì trúng khoảng $100\\cdot\\dfrac15=20$ lượt", "Chơi nhiều lần thì tỉ lệ trúng thường gần với xác suất"], ["Nhận khoảng $20\\cdot20=400$, trả $100\\cdot5=500$ (nghìn đồng), lỗ khoảng 100 nghìn đồng", "Phải so cả tiền trả lẫn tiền nhận"]], "cot": "Tiền thưởng gấp 4 lần tiền chơi nghe rất lời, nhưng chỉ trúng 1 trong 5 lượt. Tính xác suất ra là thấy trò này có lợi cho ai.", "sai": [{"q": "Tung hai đồng xu cân đối. Tính xác suất được một sấp một ngửa.", "b": ["Có thể gặp: hai sấp, hai ngửa, hoặc một sấp một ngửa", "Có 3 trường hợp nên mỗi trường hợp có xác suất $\\dfrac13$", "Vậy xác suất cần tìm là $\\dfrac13$"], "k": 1, "vi": "Ba trường hợp này không đồng khả năng: một sấp một ngửa xảy ra theo hai cách.", "sua": "Bốn kết quả đồng khả năng: SS, SN, NS, NN. Xác suất là $\\dfrac24=\\dfrac12$.", "thu": "Đặt tên cho từng đồng xu, xu 1 và xu 2, rồi mới liệt kê."}, {"q": "Hộp có 3 bi đỏ, 2 bi xanh cùng kích thước. Lấy lần lượt 2 bi, không trả lại. Tính xác suất cả hai bi đều đỏ.", "b": ["Lần đầu có 5 cách lấy", "Lần hai cũng có 5 cách nên có $5\\cdot5=25$ kết quả", "Thuận lợi: $3\\cdot2=6$. Vậy $P=\\dfrac6{25}$"], "k": 1, "vi": "Không trả lại nên lần hai trong hộp chỉ còn 4 bi.", "sua": "Có $5\\cdot4=20$ kết quả, $P=\\dfrac6{20}=\\dfrac3{10}$.", "thu": "Gạch chân chữ \"không trả lại\" trong đề. Tử đã đếm $3\\cdot2$ thì mẫu phải là $5\\cdot4$."}]}
+};
+function buildVD(ch){
+  const host=$id('vd-'+ch), d=VANDUNG[ch]; if(!host||host.dataset.built||!d) return; host.dataset.built='1';
+  const a=document.createElement('div'); a.className='example'; host.appendChild(a);
+  a.innerHTML=`<div class="phan"><b>Vận dụng thực tế</b></div><div class="q">${d.q}</div>
+    <button class="btn ghost">Em đã thử, xem cách giải</button><div class="o" hidden>${d.b.map((x,j)=>`<div class="step-row"><div class="n">${j+1}</div><div>${x[0]}<span class="why">${x[1]}</span></div></div>`).join('')}<div class="tipbox"><b>Cốt lõi:</b> ${d.cot}</div></div>`;
+  a.querySelector('button').addEventListener('click',e=>{e.target.hidden=true;a.querySelector('.o').hidden=false});
+  d.sai.forEach((x,i)=>{
+    const el=document.createElement('div'); el.className='example'; host.appendChild(el);
+    el.innerHTML=`<div class="phan"><b>Tìm chỗ sai ${i+1}</b></div><div class="q">${x.q}</div><div class="note-de">Một bạn giải như dưới đây và bị sai. Bấm vào bước sai đầu tiên.</div>
+      ${x.b.map((t,j)=>`<button class="pxopt" data-k="${j}">Bước ${j+1}: ${t}</button>`).join('')}<div class="feedback" aria-live="polite"></div><div class="o"></div>`;
+    const fb=el.querySelector('.feedback'), o=el.querySelector('.o');
+    el.querySelectorAll('.pxopt').forEach(b=>b.addEventListener('click',()=>{
+      const k=+b.dataset.k;
+      if(k!==x.k){b.classList.add('no');b.disabled=true;fb.className='feedback no';fb.textContent=k<x.k?'Bước này đúng. Tìm tiếp nhé.':'Bước này sai theo vì phía trên đã có lỗi. Tìm lỗi đầu tiên.';return}
+      el.querySelectorAll('.pxopt').forEach(z=>z.disabled=true); b.classList.add('ok');
+      fb.className='feedback ok'; fb.textContent='Đúng bước này rồi. Em thử tự nói vì sao sai, rồi mới xem giải thích.';
+      o.innerHTML='<button class="btn">Xem giải thích</button>';
+      o.querySelector('button').addEventListener('click',()=>{o.innerHTML=`<div class="tipbox"><b>Vì sao sai:</b> ${x.vi}</div><div class="tipbox"><b>Sửa lại:</b> ${x.sua}</div><div class="tipbox"><b>Cách tự phát hiện:</b> ${x.thu}</div>`;mathIn(o)});
+    }));
+  });
+  mathIn(host);
+}
 const hienSo=n=>String(Math.round(n*1000)/1000).replace('.',',');
 
 // ---------- routing ----------
@@ -3090,7 +3151,7 @@ function route(){
   if(h==='home') renderOnLai();
   if(h==='on-sai'&&!phien.os) phienThoat('os');
   if(h==='luyen-tron'&&!phien.lt) phienThoat('lt');
-  buildDien(h);
+  buildDien(h); buildVD(h);
   if(PRACTICE[h]) buildPractice(h);
   if(h==='thi-thu') renderExamHistory();
   if(h==='phan-xa'&&!px) pxStart();
