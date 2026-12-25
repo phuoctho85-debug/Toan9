@@ -1,9 +1,14 @@
 // Giúp trang chạy khi mất mạng.
-// index.html: có mạng thì luôn lấy bản mới, mất mạng hoặc mạng quá chậm thì dùng bản đã lưu.
+// index.html và lop6/index.html: có mạng thì luôn lấy bản mới, mất mạng hoặc mạng quá chậm thì dùng bản đã lưu.
 // Các file còn lại lấy từ bản đã lưu. Khi thay katex/, icon/ hoặc manifest: tăng số ở KHO.
-const KHO='toan9-1';
+const KHO='toan9-2';
 const FILES=[
  "./",
+ "lop6/",
+ "lop6/manifest.webmanifest",
+ "lop6/icon/apple-touch-icon.png",
+ "lop6/icon/icon-192.png",
+ "lop6/icon/icon-512.png",
  "manifest.webmanifest",
  "icon/apple-touch-icon.png",
  "icon/icon-192.png",
@@ -41,22 +46,22 @@ self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('toan9-')&&k!==KHO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 
-async function layTrang(e){
+async function layTrang(e,trang){
   const kho=await caches.open(KHO);
-  const mang=fetch('./',{cache:'no-cache'}).then(async r=>{
+  const mang=fetch(trang,{cache:'no-cache'}).then(async r=>{
     if(!r.ok) throw new Error('HTTP '+r.status);
-    await kho.put('./',r.clone());
+    await kho.put(trang,r.clone());
     return r;
   });
   e.waitUntil(mang.catch(()=>{}));
   const cho=new Promise((_,tu)=>setTimeout(()=>tu(new Error('mạng chậm')),4000));
   try{ return await Promise.race([mang,cho]); }
-  catch(loi){ return (await kho.match('./'))||mang; }
+  catch(loi){ return (await kho.match(trang))||mang; }
 }
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin) return;
-  const goc=new URL('./',location).pathname;
-  if(e.request.mode==='navigate'&&(u.pathname===goc||u.pathname===goc+'index.html')) e.respondWith(layTrang(e));
+  const trang=['./','lop6/'].find(t=>{const p=new URL(t,location).pathname;return u.pathname===p||u.pathname===p+'index.html'});
+  if(e.request.mode==='navigate'&&trang) e.respondWith(layTrang(e,trang));
   else e.respondWith(caches.open(KHO).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));
 });
